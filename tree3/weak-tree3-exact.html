@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The proposed exact value of the weak tree function tree(3) | AI Mathematics Research</title><style>:root{color-scheme:light dark;--line:#8885;--accent:#3168bd}*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:2rem 1.25rem 4rem}nav,footer{border-bottom:1px solid var(--line);padding:0 0 1rem;margin-bottom:1.5rem}footer{border-bottom:0;border-top:1px solid var(--line);padding:1rem 0;margin-top:2rem}a{color:var(--accent);overflow-wrap:anywhere}h1{font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.18;letter-spacing:-.035em}h2{font-size:1.35rem;line-height:1.35;margin:2rem 0 .65rem}p,li{overflow-wrap:break-word}li{margin:.5rem 0}code{font-size:.9em;overflow-wrap:anywhere}.equation{overflow-x:auto;padding:.5rem 0;white-space:pre-wrap;overflow-wrap:normal}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.25rem 0}@media(prefers-color-scheme:dark){:root{--accent:#93baff}}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .6rem;white-space:nowrap}th{font-weight:650}</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{displayAlign:'left'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><main><nav><a href="../index.html">← AI Mathematics Research</a></nav><article><h1>The proposed exact value of the weak tree function tree(3)</h1>
+<p><strong>AI research attribution: OpenAI (ChatGPT)</strong>   <strong>Source:</strong> November 27, 2026, tree3_exact.tex   <strong>Status:</strong> Explicit lower bound with a proposed matching upper bound; independent verification of the upper-bound classification and computation is pending.</p>
+<h2>Main result</h2>
+<p>The manuscript claims</p>
+<div class="equation">$$\boxed{\mathrm{tree}(3)=3\cdot 2^{48}-8=844\,424\,930\,131\,960.}$$</div>
+<p>This is the <strong>weak unlabelled tree function</strong>, not the three-label TREE(3). The lower bound and its essential construction were known before this AI research; the manuscript attempts to prove the matching upper bound. No priority or peer-review claim is made.</p>
+<h2>Definition</h2>
+<p>A tree is a finite nonempty unordered unlabelled rooted tree. Write $S\preceq T$ if an injective map $f$ preserves lowest common ancestors:</p>
+<div class="equation">$$f(\operatorname{lca}_S(u,v))=\operatorname{lca}_T(f(u),f(v)).$$</div>
+<p>The source root may map into the target, not necessarily to its root. The weak function $\mathrm{tree}(3)$ is the maximum length of a bad sequence $T_1,\ldots,T_\ell$ with $|T_i|\le i+3$ and no $T_i\preceq T_j$ for $i&lt;j$.</p>
+<p>Let $t=i+3$ be the current vertex budget. If the first unused budget is $E$, the length is $E-4$.</p>
+<h2>Explicit lower bound</h2>
+<p>Let $P_k$ be a path on $k$ vertices rooted at an endpoint, $S_k$ a rooted star with $k$ leaves, and $F(h,a,b)$ a tree with a unique branching point at depth $h$ and two descending arms of edge lengths $a\ge b\ge1$. A fork has $1+h+a+b$ vertices, and</p>
+<div class="equation">$$F(h,a,b)\preceq F(h',a',b')\iff h\le h',\quad a\le a',\quad b\le b'.$$</div>
+<p>The unique branching vertex must map to the unique branching vertex, proving necessity; extending the handle and arms proves sufficiency. Let $Q$ be the five-vertex tree whose root has a leaf child and a child with two leaves.</p>
+<p>Start at budgets 4, 5, 6 with $S_3,Q,F(3,1,1)$. The first excludes every later binary tree; the second excludes trees with only one branching vertex. Now process handle lengths $h=2,1,0$ in that order. For a fixed handle start with $b_{\max}=\lfloor(t-1-h)/2\rfloor$. For each short arm $b=b_{\max},\ldots,1$, take $a=t-1-h-b$ and list the forks with long arm descending from $a$ to $b$. There are $a-b+1$ terms, so the budget becomes $2t-h-2b$. Within a group the long arm decreases, between groups the short arm decreases, and between rounds the handle decreases. Thus no earlier fork embeds in a later one.</p>
+<div class="table-scroll"><table>
+<tr><th>Handle</th><th>Starting budget</th><th>Largest short arm</th><th>Next budget</th></tr>
+<tr><td>2</td><td>7</td><td>2</td><td>12</td></tr>
+<tr><td>1</td><td>12</td><td>5</td><td>95</td></tr>
+<tr><td>0</td><td>95</td><td>47</td><td>422,212,465,065,982</td></tr>
+</table></div>
+<p>At budget $M=3\cdot2^{47}-2$, append $P_M,P_{M-1},\ldots,P_1$. A branching tree cannot embed in a path, and the final paths strictly decrease in size. Every term fits its budget. The first unused budget is $E=2M=3\cdot2^{48}-4$. Therefore</p>
+<div class="equation">$$\mathrm{tree}(3)\ge844\,424\,930\,131\,960.$$</div>
+<h2>Proposed upper bound: finite-state recurrence</h2>
+<p>A retained comparison relation need only imply actual embedding; discarding other comparisons relaxes the upper-bound problem. For an independent chain with minimum size $d$ and size at least $d+j$ at parameter $j\ge0$, its first occurrence at budget $t$ allows at most $t-d+1$ members in the remaining bad sequence. Charge these immediately and remove the chain, changing the budget to $2t-d+1$.</p>
+<p>For a two-dimensional coordinatewise product with size at least $d+x+y$, selecting $(x_0,y_0)$ leaves only $x&lt;x_0$ or $y&lt;y_0$. Partition into fixed-$x$ chains and fixed-$y$ chains with $x\ge x_0$. There are at most $x_0+y_0\le t-d$ chains.</p>
+<p>For the three-dimensional recurrence, use layers $h=0,\ldots,H$ with $m_h\le b\le r_h$, $a\ge b$ and size $1+h+a+b$. Allow independent chains with minimum sizes forming the multiset $\mathcal L$. An empty layer is encoded by $r_h=m_h-1$. At state $(t,\mathbf r,\mathcal L)$ either remove an affordable chain, as above, or choose a feasible $h,b$ satisfying $1+h+2b\le t$. Put $A=t-1-h-b$ and replace all $r_q$ for $q\ge h$ by $\min(r_q,b-1)$, normalizing empty layers. The new budget is</p>
+<div class="equation">$$t'=t+1+\sum_{q=h}^H\sum_{j=\max(m_q,b)}^{\min(r_q,A-1)}(A-j).$$</div>
+<p>Indeed, if the actual first long arm is $a\le A$, every subsequent tuple with $q\ge h$ and $j\ge b$ must have long arm strictly smaller than $a$. Charge at most $A-j$ such tuples for each fixed $q,j$ before discarding them. The remaining states have precisely the indicated layer bounds. Each transition is monotone in the budget, so retain only the maximum reachable budget for each state. Every move reduces a layer bound or deletes a chain; the transition tree is finitely branching and well founded.</p>
+<p>Represent $P_{a+1}$ by $(0,a,0)$ when combining paths and forks. This retained coordinate order implies embedding, although it discards some other comparisons.</p>
+<h2>Classification used in the manuscript</h2>
+<p>The first tree may be enlarged to four vertices because the original embeds into the enlarged tree, so substitution preserves badness. There are four rooted shapes: $P_4,F(0,2,1),F(1,1,1),S_3$.</p>
+<ul>
+<li>After $P_4$, all later trees have height at most three (in vertices). Their child-star leaf counts form partitions. The five possible full second shapes yield finite families, chains, two-dimensional products, or the three-coordinate counts in row I.</li>
+<li>After $F(0,2,1)$, any branching vertex has only leaf children. Paths and handled stars give one chain and a two-dimensional product.</li>
+<li>After $F(1,1,1)$, branching can occur only at the root. Classify by the second shape and encode sorted arm lengths or counts of arms above fixed lengths; the three-coordinate cases also use row I.</li>
+<li>After $S_3$, the trees are binary. The second tree can be enlarged to five vertices, giving the six possibilities $P_5,Q,F(2,1,1),F(1,2,1),F(0,3,1),F(0,2,2)$. If a path is selected at budget at most eight, later binary trees have height at most seven; their count follows $B_1=1$, $B_{j+1}=1+B_j+\binom{B_j+1}{2}$. The reported endpoint-budget bound is $9+B_7=3\,374\,961\,778\,900$.</li>
+<li>After $Q$, only paths and single-branching forks remain. The next fork restricts the handle and arm coordinates, giving rows II-1 through II-4 or smaller coarse bounds.</li>
+<li>After $F(2,1,1)$, branching depth is at most one. The manuscript separates paths, forks, a root with an inner fork and a path arm, and a root with two inner forks. The next shape bounds inner-arm pairs or produces finite exceptional families and independent chains, giving rows III-1 through III-4d.</li>
+<li>After $F(1,2,1)$, every positive-depth branching vertex has two leaf children. Branch depth and path-arm length give the remaining classes, including row IV.</li>
+<li>After $F(0,3,1)$, branching arms have at most two edges; handled bounded shapes give chains. After $F(0,2,2)$, every branching point has a leaf child. Encode a deepest path as a binary word recording side leaves. Subsequence comparison, allowing zero to match either symbol and one only one, implies tree embedding. The first short word restricts later words to chains, bounded families or two-dimensional products.</li>
+</ul>
+<p>This is an English reconstruction of the classification outline. The full case-by-case restrictions and coarse estimates are essential to proving that the recurrence covers every bad sequence; they have not been independently certified in this release.</p>
+<h2>Reported finite-state results</h2>
+<p>The following table reproduces the manuscript's endpoint-budget bounds, not a new execution of its verifier. Infinity denotes an initially unbounded layer.</p>
+<div class="table-scroll"><table>
+<tr><th>Row</th><th>Initial budget</th><th>Layer minima</th><th>Chain minima</th><th>Reported E bound</th></tr>
+<tr><td>I</td><td>6</td><td>0,1,2,3,4</td><td>none</td><td>188</td></tr>
+<tr><td>II-1</td><td>7</td><td>0,1,1</td><td>none</td><td>844,424,930,131,964</td></tr>
+<tr><td>II-2</td><td>7</td><td>0,1</td><td>5</td><td>50,331,644</td></tr>
+<tr><td>II-3</td><td>7</td><td>0</td><td>4,5,6</td><td>196,604</td></tr>
+<tr><td>II-4</td><td>8</td><td>0</td><td>4,5,6</td><td>3,145,724</td></tr>
+<tr><td>III-1</td><td>7</td><td>0,1,1</td><td>none</td><td>844,424,930,131,964</td></tr>
+<tr><td>III-2</td><td>8</td><td>0,1</td><td>5</td><td>844,424,930,131,964</td></tr>
+<tr><td>III-3</td><td>13</td><td>0</td><td>4,5,6</td><td>3,298,534,883,324</td></tr>
+<tr><td>III-4a</td><td>9</td><td>0</td><td>4,5,6,7</td><td>70,368,744,177,660</td></tr>
+<tr><td>III-4b</td><td>14</td><td>0</td><td>4,5,6</td><td>52,776,558,133,244</td></tr>
+<tr><td>III-4c</td><td>11</td><td>0</td><td>4,5,6</td><td>12,884,901,884</td></tr>
+<tr><td>III-4d</td><td>9</td><td>0</td><td>4,5,6</td><td>50,331,644</td></tr>
+<tr><td>IV</td><td>10</td><td>0</td><td>4,5</td><td>131,068</td></tr>
+</table></div>
+<p>The maximum is $3\cdot2^{48}-4$. If every classification branch and recurrence value is verified, the upper bound agrees with the explicit construction, giving the claimed equality. The original manuscript mentions tree3_verify.py; the script was not recovered and rerun for this release.</p>
+<h2>References</h2>
+<ul>
+<li>Mark Giroux, <a href="https://arxiv.org/abs/2601.19658">A Lower Bound for Kruskal's Weak Tree Function tree(3)</a>, 2026. The source manuscript identifies the matching equality as Conjecture 10.</li>
+<li>hyp cos, <a href="https://googology.fandom.com/wiki/Talk:TREE_sequence">Weak tree(3) bound by mgiroux and Deedlit</a>, public discussion, October 29, 2018.</li>
+<li>Takayuki Kihara, <a href="https://www.math.mi.i.nagoya-u.ac.jp/~kihara/pdf/teach/tree-final.pdf">lecture notes on large numbers and trees</a>, 2021.</li>
+</ul>
+<p>The references are inherited from the research manuscript. The exact equality remains a proposed result pending independent review.</p></article><footer><a href="../index.html">Back to research index</a> · <a href="weak-tree3-exact.md" download>Download Markdown source</a></footer></main></body></html>

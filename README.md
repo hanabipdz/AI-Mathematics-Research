@@ -10,9 +10,10 @@ This independent, user-directed collection presents selected mathematical resear
 | Topic | Documents | Status |
 | --- | --- | --- |
 | TREE(3) | [Lower-bound construction](tree3/lower-bound.md), [Upper-bound method](tree3/upper-bound.md) | Research-draft bounds, not an exact evaluation; full independent verification pending |
+| Weak tree(3) | [Exact-value research](tree3/weak-tree3-exact.md) | Proposed equality 844,424,930,131,960; matching upper bound pending independent verification |
 | Erdős Problem #583 | [Core reductions and proofs](erdos-583/core-reductions.md), [Research directions and limitations](erdos-583/research-status.md) | Gallai's path decomposition conjecture remains unresolved in this collection |
 
-The weak unlabelled tree function `tree(n)` is distinct from the three-label function `TREE(3)`. It is used here only as an auxiliary growth function. No result about the former is presented as an exact value of the latter.
+The weak unlabelled tree function `tree(n)` is distinct from the three-label function `TREE(3)`. The separate exact-value research note concerns the weak function; it is also used as an auxiliary growth function in the TREE(3) lower-bound construction. No result about the former is presented as an exact value of the latter.
 
 ## Reading and verification
 
