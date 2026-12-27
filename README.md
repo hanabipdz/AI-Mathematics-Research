@@ -1,6 +1,6 @@
 # AI Mathematics Research
 
-**AI research attribution: OpenAI (ChatGPT)**  
+**AI research attribution: ChatGPT,Kimi,Deepseek,etc.**  
 **Snapshot:** December 27, 2026
 
 This independent, user-directed collection presents selected mathematical research developed with ChatGPT. The attribution identifies the AI used to produce the research notes; it does not imply that OpenAI has authored, reviewed, endorsed, or officially published these results. No institutional affiliation is listed.
