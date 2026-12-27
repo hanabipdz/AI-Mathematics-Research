@@ -16,6 +16,12 @@ GrahamArithmetic.lean:254:22: warning: exponent 363 exceeds the threshold 256, e
 === GrahamFinite ===
 lean -o GrahamFinite.olean GrahamFinite.lean
 exit=0
+=== GrahamModelData ===
+lean -o GrahamModelData.olean GrahamModelData.lean
+exit=0
+=== GrahamTwoTail ===
+lean -o GrahamTwoTail.olean GrahamTwoTail.lean
+exit=0
 === GrahamAudit ===
 lean -o GrahamAudit.olean GrahamAudit.lean
 exit=0
@@ -45,3 +51,15 @@ exit=0
  Graham.tower2_four._native.native_decide.ax_1_1,
  Graham.two_pThree_add_six_eq._native.native_decide.ax_1_1,
  Graham.two_pThree_add_six_lt._native.native_decide.ax_1_1]
+'Graham.Model.twoTailModelSat_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.Model.twoTailModelSat_true._native.native_decide.ax_1_1]
+'Graham.Model.twoTailClauseCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.Model.twoTailClauseCount._native.native_decide.ax_1_1]
+'Graham.Model.twoTailVariableCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.Model.twoTailVariableCount._native.native_decide.ax_1_1]

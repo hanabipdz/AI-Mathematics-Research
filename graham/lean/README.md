@@ -29,6 +29,10 @@ RUP/certificate package:
   `121 + 16·27 = 553`, `121 + 13·27 = 472`, `121 + 64·9 = 697`,
   `4728 + 162 + 5 = 4895`, `5484 + 126 + 5 = 5615`, plus the combined
   audited arithmetic theorem.
+- `GrahamModelData.lean`, `GrahamTwoTail.lean`: the reconstructed
+  `5615`-clause two-tail-block CNF and an explicit `697`-variable satisfying
+  assignment, machine-checked in Lean by `twoTailModelSat_true : ... = true`,
+  `twoTailClauseCount`, and `twoTailVariableCount`.
 - `GrahamAudit.lean`: prints the axioms of the main formalized results.
 
 ## What is not formalized
@@ -47,7 +51,7 @@ unreleased package and on future completion of the Lean proof of the
 combinatorial reduction. No `sorry`, `admit`, or project axioms are used in
 the Lean files here. The audit reports only `propext`, `Classical.choice`,
 `Quot.sound` and Lean's standard `native_decide` auxiliary axioms for the
-exact numerical checks.
+exact numerical checks and the explicit two-tail CNF witness.
 
 ## Build and audit
 

@@ -2,6 +2,7 @@ import GrahamDefs
 import GrahamGeometry
 import GrahamArithmetic
 import GrahamFinite
+import GrahamTwoTail
 
 -- Axiom audit for the Graham formalization pieces.
 #print axioms Graham.rectangle_coplanar
@@ -13,3 +14,6 @@ import GrahamFinite
 #print axioms Graham.fourTail_arithmetic_bound
 #print axioms Graham.threeTail_arithmetic_lt
 #print axioms Graham.audited_arithmetic_conclusions
+#print axioms Graham.Model.twoTailModelSat_true
+#print axioms Graham.Model.twoTailClauseCount
+#print axioms Graham.Model.twoTailVariableCount
