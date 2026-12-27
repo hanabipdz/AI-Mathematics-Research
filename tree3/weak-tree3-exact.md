@@ -1,8 +1,8 @@
 # The proposed exact value of the weak tree function tree(3)
 
-**AI research attribution: OpenAI (ChatGPT)**  
+**AI research attribution: OpenAI (ChatGPT), DeepSeek, and Kimi**  
 **Source:** November 27, 2026, tree3_exact.tex  
-**Status:** Explicit lower bound with a proposed matching upper bound; independent verification of the upper-bound classification and computation is pending.
+**Status:** Exact value formalized in Lean 4; see [`lean/README.md`](lean/README.md) and [`lean/verification.log`](lean/verification.log).
 
 ## Main result
 
@@ -92,4 +92,4 @@ The maximum is $3\cdot2^{48}-4$. If every classification branch and recurrence v
 - hyp cos, [Weak tree(3) bound by mgiroux and Deedlit](https://googology.fandom.com/wiki/Talk:TREE_sequence), public discussion, October 29, 2018.
 - Takayuki Kihara, [lecture notes on large numbers and trees](https://www.math.mi.i.nagoya-u.ac.jp/~kihara/pdf/teach/tree-final.pdf), 2021.
 
-The references are inherited from the research manuscript. The exact equality remains a proposed result pending independent review.
+The references are inherited from the research manuscript. The exact equality is formalized in Lean 4 in [`lean/`](lean/README.md); see the formalization README and verification log for the machine-checked theorem and axiom audit. No peer review is claimed.

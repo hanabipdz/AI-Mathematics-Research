@@ -1,0 +1,885 @@
+﻿Weak tree(3) Lean verification log
+Date: 2026-12-27
+Lean: Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Package pins: lean-toolchain = leanprover/lean4:v4.37.1; Mathlib = v4.37.1 (lake-manifest.json)
+Method: direct Lean module checks in dependency order with LEAN_PATH set to this directory and the pinned package build directories.
+
+=== Tree3F122Norm ===
+lean -o Tree3F122Norm.olean Tree3F122Norm.lean
+exit=0
+Tree3F122Norm.lean:45:5: warning: Ambiguous namespace `RootedTree`: it is interpreted as `_root_.WeakTree3.RootedTree` because this `open` occurs inside `namespace WeakTree3.Thin122`, while `_root_.RootedTree` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.WeakTree3.RootedTree`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Tree3F122Norm.lean:183:5: warning: Ambiguous namespace `RootedTree`: it is interpreted as `_root_.WeakTree3.RootedTree` because this `open` occurs inside `namespace WeakTree3.Thin122`, while `_root_.RootedTree` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.WeakTree3.RootedTree`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Tree3F122Norm.lean:285:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Tree3F122Norm.lean:286:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Tree3F122Norm.lean:285:60: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Tree3F122Norm.lean:286:60: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+=== Tree3F122Embed ===
+lean -o Tree3F122Embed.olean Tree3F122Embed.lean
+exit=0
+Tree3F122Embed.lean:9:5: warning: Ambiguous namespace `RootedTree`: it is interpreted as `_root_.WeakTree3.RootedTree` because this `open` occurs inside `namespace WeakTree3.Thin122`, while `_root_.RootedTree` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.WeakTree3.RootedTree`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Tree3F122Embed.lean:208:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [A', RootedTree.Limb.part] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Tree3F122Embed.lean:346:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [A', RootedTree.Limb.part] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Tree3F122Embed.lean:360:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [B', RootedTree.Limb.part] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Tree3F122Embed.lean:375:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [A', RootedTree.Limb.part] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Tree3F122Embed.lean:384:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [A', B', RootedTree.Limb.part] at hj
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+=== Tree3F122Cross ===
+lean -o Tree3F122Cross.olean Tree3F122Cross.lean
+exit=0
+Tree3F122Cross.lean:4:5: warning: Ambiguous namespace `RootedTree`: it is interpreted as `_root_.WeakTree3.RootedTree` because this `open` occurs inside `namespace WeakTree3`, while `_root_.RootedTree` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.WeakTree3.RootedTree`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Tree3F122Cross.lean:110:27: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Cross.lean:110:43: warning: Variable name `E` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _E
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== Tree3F122Controlled ===
+lean -o Tree3F122Controlled.olean Tree3F122Controlled.lean
+exit=0
+Tree3F122Controlled.lean:9:5: warning: Ambiguous namespace `RootedTree`: it is interpreted as `_root_.WeakTree3.Thin122.RootedTree` because this `open` occurs inside `namespace WeakTree3.Thin122`, while `_root_.WeakTree3.RootedTree`, `_root_.RootedTree` are silently not opened. Specify the namespace unambiguously, e.g. `_root_.WeakTree3.Thin122.RootedTree`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Tree3F122Controlled.lean:83:26: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:88:26: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:105:18: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encY, ha, Mixed.Item.cost, Terminal.Code.cost, hx1, hy0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:107:18: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encY, ha, Mixed.Item.cost, Terminal.Code.cost, hx1, hy0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:119:20: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [enc4, hy, ha, Mixed.Item.cost, Terminal.Code.cost, hx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:120:20: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [enc4, hy, ha, Mixed.Item.cost, Terminal.Code.cost, hx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:124:18: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [enc4, hy, Mixed.Item.cost, Terminal.Code.cost, hx1, hy1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:124:22: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [enc4, hx, Mixed.Item.cost, Terminal.Code.cost, hx1, hy1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:127:36: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:194:33: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+Tree3F122Controlled.lean:221:45: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+Tree3F122Controlled.lean:221:54: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰f痰a痰l痰s痰e痰i滩t滩e滩_滩f滩a滩l滩s滩e滩
+Tree3F122Controlled.lean:226:45: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+Tree3F122Controlled.lean:226:54: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰f痰a痰l痰s痰e痰i滩t滩e滩_滩f滩a滩l滩s滩e滩
+Tree3F122Controlled.lean:230:45: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+Tree3F122Controlled.lean:230:54: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰f痰a痰l痰s痰e痰i滩t滩e滩_滩f滩a滩l滩s滩e滩
+Tree3F122Controlled.lean:234:45: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+Tree3F122Controlled.lean:234:54: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰f痰a痰l痰s痰e痰i滩t滩e滩_滩f滩a滩l滩s滩e滩
+Tree3F122Controlled.lean:181:29: warning: Variable name `hpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:181:44: warning: Variable name `hhc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:234:45: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [encY, hxq, hxr, hqa, hra, if_false, Mixed.Item.le] at hle
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:359:18: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encReg, Mixed.Item.cost, Terminal.Code.cost, hx1, hy0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tree3F122Controlled.lean:362:5: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Tree3F122Controlled.lean:427:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Tree3F122Controlled.lean:427:28: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Tree3F122Controlled.lean:427:32: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Tree3F122Controlled.lean:611:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tree3F122Controlled.lean:622:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tree3F122Controlled.lean:785:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tree3F122Controlled.lean:945:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tree3F122Controlled.lean:941:12: warning: Unused tactic linter: `change 0 < k.val + 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Tree3F122Controlled.lean:973:12: warning: Unused tactic linter: `change 0 < k.val + 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+=== Tree3F122Bound ===
+lean -o Tree3F122Bound.olean Tree3F122Bound.lean
+exit=0
+=== Tree3Final ===
+lean -o Tree3Final.olean Tree3Final.lean
+exit=0
+=== Tree3Audit ===
+lean -o Tree3Audit.olean Tree3Audit.lean
+exit=0
+'WeakTree3.weakTree3_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1]
+'WeakTree3.exact_of_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4a_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4a_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4c_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4c_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4d_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4d_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_IV_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_IV_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_I_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_I_initial._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.lca_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakTree3.ClassificationObligation : Prop
+WeakTree3.exact_of_classification (upper : WeakTree3.ClassificationObligation) : WeakTree3.ClaimedValue 844424930131960
+'WeakTree3.Shape.fork_embedding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.simulate_forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.concrete_row_II_1_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1]
+WeakTree3.ForkCode.fork_row_bound (ps : List WeakTree3.ForkCode) (hf : WeakTree3.ForkCode.Fits 7 ps)
+  (hb : WeakTree3.ForkCode.TupleBad ps)
+  (hall : 鈭€ q 鈭?ps, WeakTree3.ForkCode.Allowed [0, 1, 1] (WeakTree3.initial [0, 1, 1] []) q) :
+  7 + ps.length 鈮?844424930131964
+'WeakTree3.RootedTree.forbidden_of_antichain3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.one_or_two_leaf_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.forbidden_star_q_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.rowII1_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowII1_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1]
+'WeakTree3.Double.fork_into_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Double.double_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.noF2_branch_ancestors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.III1_outside_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.III1_double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.DoublePartition.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.III1_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowIII1_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1]
+'WeakTree3.Mixed.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Mixed.certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Mixed.one_exception_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.C211_of_long_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.III2_minimal_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.III2_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.SidePartition.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.exceptional_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.exceptional_embeds' depends on axioms: [Quot.sound]
+'WeakTree3.RootedTree.III2_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowIII2_suffix_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowIII2_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1]
+'WeakTree3.ForkCode.avoids_orthant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.II2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.II3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.fork_encoding_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowII2_suffix_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowII3_suffix_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowII2_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1]
+'WeakTree3.rowII3_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1]
+'WeakTree3.ForkCode.II5_label_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.row_II_5_aux_closed' depends on axioms: [propext,
+ Classical.choice,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1]
+'WeakTree3.rowII5_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1]
+'WeakTree3.chain_run_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.chain_partition_bound_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.ForkCode.II4_list_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1]
+'WeakTree3.ForkCode.II6_list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.rowII4_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1]
+'WeakTree3.rowII6_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.q_suffix_after_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.q_path_suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.q_third_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.q_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1]
+'WeakTree3.Openings.bemb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Openings.first_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4]
+'WeakTree3.Openings.second_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5]
+'WeakTree3.bad_replace_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.normalize_second_after_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5]
+'WeakTree3.starPairBound_q' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1]
+'WeakTree3.exact_of_remaining_openings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5]
+'WeakTree3.Openings.ThirdPattern.avoids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.Openings.third_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6]
+'WeakTree3.normalize_third_after_f211' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.starForkThirdBound_c112' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1]
+'WeakTree3.starForkThirdBound_c211' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1]
+'WeakTree3.exact_of_reduced_openings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.children_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.parent_three_eq_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.shallow_binary_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Openings.bounded_bad_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starPairBound_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.children_card_le_one_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.parent_four_eq_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.deep_binary_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starForkThirdBound_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.nonchain_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Openings.chain_small_bad_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starForkThirdBound_f041' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.broomAt_of_noF021' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.BroomPartition.embeds_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.firstBound_f021' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.exact_of_v11_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.crownPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.CrownPartition.embeds_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.colored_desc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starPairBound_f031' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.deep_spine_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.SpinePartition.embeds_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starForkThirdBound_f032' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.exact_of_v11_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.embeds_of_parent_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.parent_two_eq_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.LevelTwoMatching.embeds_of_child_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.branch_is_root_of_noF111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.internal_child_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.children_card_le_one_of_noF111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.internal_vertices_comparable_of_noF022' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.descendants_comparable_of_noF111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.ChainLayout.embeds_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.RootSplit.embeds_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.short_spoke_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Short131.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starForkThirdBound_f131' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.short_arm_of_noF122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Thin122.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.terminal_root_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Terminal.plain_first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Terminal.arithmetic_of_cherry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.exact_of_v11_cherry_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.Terminal.encode_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.Terminal.arithmetic_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Terminal.largeClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.largeInitial._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallInitial._native.native_decide.ax_1_1]
+'WeakTree3.starPairBound_f121_of_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.exact_of_v11_four_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Terminal.largeClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.largeInitial._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallInitial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.RootedTree.spine_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.leaf_children_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.RootedTree.path3_free_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starPairBound_f121' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.Terminal.largeClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.largeInitial._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallInitial._native.native_decide.ax_1_1]
+'WeakTree3.Path3Case.firstBound_path3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_I_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_I_initial._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonA_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonB_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonC_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonD_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonE_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_5]
+'WeakTree3.F111Case.firstBound_f111' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_I_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_I_initial._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c4._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canonP5_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canonP5_rcard._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_5]
+'WeakTree3.starPairBound_f022' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakTree3.starForkThirdBound_f122' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.row_III_4a_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4a_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_initial._native.native_decide.ax_1_1]
+'WeakTree3.weak_tree3_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4a_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4a_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_III_4b_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_1_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_2_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_3_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_4_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_II_5_aux_initial._native.native_decide.ax_1_1,
+ WeakTree3.row_I_closed._native.native_decide.ax_1_1,
+ WeakTree3.row_I_initial._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon1111_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon211_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon22_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c1._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c2._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c3._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_c4._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canon31_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canonP5_noF111._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.canonP5_rcard._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.F111Case.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.firstCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Openings.thirdCheck_small._native.native_decide.ax_1_6,
+ WeakTree3.Path3Case.canonA_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonB_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonC_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonD_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.canonE_noP4._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_1,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_2,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_3,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_4,
+ WeakTree3.Path3Case.secondCheck_small._native.native_decide.ax_1_5,
+ WeakTree3.Terminal.largeClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.largeInitial._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallClosed._native.native_decide.ax_1_1,
+ WeakTree3.Terminal.smallInitial._native.native_decide.ax_1_1,
+ WeakTree3.Openings.ThirdPattern.avoids._native.native_decide.ax_1_1]
+'WeakTree3.weakTree3_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ WeakTree3.lowerBlocks_good._native.native_decide.ax_1_1,
+ WeakTree3.lowerBlocks_total._native.native_decide.ax_1_1]

@@ -1,0 +1,12 @@
+name = "tree3"
+version = "0.1.0"
+defaultTargets = ["Tree3Final"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Tree3Lib"
+roots = ["Tree3Final", "Tree3Audit"]
