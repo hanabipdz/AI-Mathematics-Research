@@ -1,10 +1,13 @@
 # Graham's geometric Ramsey problem: a candidate upper bound
 
-**AI research attribution:** OpenAI (ChatGPT)  
+**AI research attribution:** OpenAI (ChatGPT), DeepSeek, and Kimi  
 **Original research note:** November 29, 2026 (round 9)  
-**Public research-note snapshot:** December 27, 2026
+**Public research-note snapshot:** December 27, 2026  
+**Independent audit:** December 27, 2026 (arithmetic recomputation and SAT-model reconstruction)  
+**Reproducible audit script:** [`audit_checks.py`](audit_checks.py) ([log](audit_checks.log))  
+**Partial Lean 4 formalization:** [`lean/README.md`](lean/README.md)
 
-**Status:** Research draft. The argument below records a proposed numerical upper bound and its finite computational ingredients. Neither the entire argument nor the certificates have been independently replayed for this release. This is not a claim of a verified world record or an official OpenAI publication.
+**Status:** Research draft, audited. The argument below records a proposed numerical upper bound and its finite computational ingredients. An independent audit recomputed the exact integer arithmetic, reconstructed the finite SAT models, and confirmed the satisfiability/unsatisfiability claims stated below; it also corrected several ambiguous or inaccurate formulations (Section 2, Section 4.1, Section 4.2 and Section 4.3). The original RUP step counts, symmetry-orbit enumeration counts and the full source certificate package have not been independently replayed. This is not a claim of a verified world record or an official OpenAI publication.
 
 ## 1. Problem and proposed result
 
@@ -26,7 +29,7 @@ For context, the independent preprint of Furukawa (submitted December 8, 2026, r
 
 When parallel edges have the same colour, encode their colours by nonzero signed direction vectors in $\{-1,0,1\}^d$, identifying $v$ and $-v$. For two nonzero directions $a,b$ with disjoint supports, the directions $a,b,a+b,a-b$ cannot all have the same colour in a colouring avoiding monochromatic coplanar rectangles.
 
-Fix a four-dimensional direction colouring $F$. An extension is a rectangle-avoiding five-dimensional direction colouring restricting to $F$. Two extensions $P_i,P_j$ are compatible if a cross-slice profile $C_{ij}$ indexed by five-dimensional signed differences can be chosen so that the two slices contain no monochromatic rectangle. For every nonzero $a$ and $b$ with disjoint supports, the following five entries must not be all equal:
+Fix a four-dimensional direction colouring $F$. An extension is a rectangle-avoiding five-dimensional direction colouring restricting to $F$. Two extensions $P_i,P_j$ are compatible if a cross-slice profile $C_{ij}$ indexed by five-dimensional signed differences can be chosen so that the two slices contain no monochromatic rectangle. For every nonzero (unsigned) direction $a\in\{-1,0,1\}^5$ and every signed difference $b\in\{-1,0,1\}^5$ whose support is disjoint from that of $a$ (including $b=0$), the following five entries must not be all equal:
 
 $$P_i(a),\ P_j(a),\ C_{ij}(b),\ C_{ij}(b+a),\ C_{ij}(b-a).$$
 
@@ -83,7 +86,7 @@ From each block, the pigeonhole argument selects two distinct words whose equal-
 
 Take two five-dimensional slices sharing the same internal direction colouring $P$. Each slice has two prefix variables $A,B$ and three tail variables. Cross-slice edge colours, once the two endpoint prefixes are fixed, depend only on the three-dimensional signed tail difference. When the endpoint prefixes agree, require the profile to be independent of their common prefix. When the prefixes differ, require no analogous translation invariance in the prefix directions.
 
-The report claims that these conditions already force a monochromatic coplanar $K_4$. The finite model shares the 121 internal direction variables and indexes cross-slice variables by endpoint prefixes and tail differences, identifying the four same-prefix profiles. It contains 553 colour variables. Every disjoint-support rectangle of the six-dimensional cube contributes clauses excluding its six edges all red or all blue.
+The report claims that these conditions already force a monochromatic coplanar $K_4$. The finite model shares the 121 internal direction variables and uses $16\cdot27=432$ cross-slice variables indexed by the 16 ordered pairs of endpoint prefixes and the 27 signed tail differences. Thus the CNF has $121+432=553$ variables before quotienting the four same-prefix profiles; adding equality clauses to identify those four profiles gives an equivalent model with $472$ variables (or the same 553-variable encoding with 162 equality clauses). Every disjoint-support rectangle of the six-dimensional cube contributes clauses excluding its six edges all red or all blue.
 
 The 3:2 exclusion above reduces the unit-direction patterns (up to overall colour and relevant coordinate symmetries) to the following three certificates:
 
@@ -99,9 +102,13 @@ The model normalizes four reflection comparisons $P(e_0-e_j)\le P(e_0+e_j)$ usin
 
 For a fixed three-dimensional base $G$, let $d_G,H_G$ be its four- and five-dimensional extension counts, respectively. The reported finite enumeration gives
 
-$$d=\max_G d_G=297,253,\qquad \max_G H_G=5,157,127,884,$$
+$$d=\max_G d_G=297,253,\qquad H=\max_G H_G=5,157,127,884,$$
+
+and, for **every** base $G$,
 
 $$d_GH_G\le K=1,427,936,511,289,224.$$
+
+Notice that $K$ is smaller than the product $dH=1,532,971,734,902,652$ of the two separate maxima; the bound is per base $G$ and must not be read as a bound on $dH$.
 
 The four-dimensional count fixes unit, two-coordinate and full-support colours, counts the three-coordinate supports independently, and accumulates by the actual base restriction. For three unit directions of one colour, the five-dimensional count sums $d_0(F)+2d_1(F)$ over the four-dimensional bases with the specified restriction, where $d_0,d_1$ count the same- and opposite-colour fifth direction respectively. The factor two uses the symmetry interchanging the two newly added coordinates. Mixed 2:1 unit patterns are bounded by the total count for a fixed five-dimensional unit pattern.
 
@@ -111,7 +118,7 @@ Use three prefix blocks to encode rows, columns, and slice identifiers. Parallel
 
 $$a=3d,\quad T=\lfloor3K/2\rfloor+1,\quad S=2^{13}(T-1)+1.$$
 
-At every row-column location there are $T$ identifiers sharing the same three-dimensional direction colouring $G$, since there are only 13 nonzero unsigned three-dimensional directions. Record $G$, the $T$ identifiers, and their pairwise cross-slice profiles. Each profile corresponds to a four-dimensional extension of $G$ and can be encoded using 19 bits.
+At every row-column location the identifier block supplies at least $S$ identifiers. A three-dimensional direction colouring is determined by the colours of the 13 nonzero unsigned three-dimensional directions, so there are $2^{13}$ possible colourings $G$; since $S=2^{13}(T-1)+1$, at least $T$ identifiers share the same $G$. Record $G$, the $T$ identifiers, and their pairwise cross-slice profiles. Each profile corresponds to a four-dimensional extension of $G$ and can be encoded using 19 bits.
 
 Define
 
@@ -146,6 +153,17 @@ The original report also records a satisfying assignment for the analogous two-t
 The source research package describes a verifier that reconstructs eight CNF instances, checks the RUP proofs, checks the two-tail-block assignment, re-enumerates the extension counts, and recomputes the numerical inequalities. It uses Python 3 and a C++20 compiler; the certificate checker does not need a SAT solver.
 
 The numerical calculations for $M,U,b,J,h,c,p$ and the comparisons $U<2^{154}$ and $2p+6<2^{126}$ were independently recomputed using exact integer arithmetic when preparing this note; this only verifies arithmetic conditional on the stated enumeration counts.
+
+### Independent audit (December 27, 2026)
+
+The arithmetic and finite-model claims that can be checked independently of the unreleased package were replayed:
+
+- Exact integer arithmetic reproduces $M=21,017,281$, $A_2=53,031,936$, $U=22,213,119,113,579,616,226,996,098,225,653,579,489,358,550,016<2^{154}$, $p=179$, and all displayed numerical values in Sections 4.3 and 4.4, including $2p+6=77,732,456,239,072,438,927,111,817,837,954,591,572<2^{126}$.
+- The claim that a five-dimensional rectangle-avoiding direction colouring cannot have its five unit directions split $3:2$ is confirmed by a small CNF check (all colourings of the five unit directions with split $3:2$ are unsatisfiable; the $5:0$ and $4:1$ patterns are satisfiable).
+- The Section 4.1 six-dimensional two-slice model was reconstructed: 121 internal variables, 432 cross-slice variables, $16\cdot27$ indexing, equality clauses for the four same-prefix profiles (equivalently 472 variables after merging), 4,728 rectangle clauses and 162 equality clauses. The three unit-direction pattern instances are unsatisfiable (verified with a SAT solver), confirming the finite obstruction claim up to the still-unreported RUP step counts.
+- The Section 5 two-tail-block model was reconstructed with three internal prefix variables and two tail variables: 697 variables, 5,484 rectangle clauses, 126 equality clauses and 5 unit-colour clauses, total $5{,}615$ clauses. A satisfying assignment exists, confirming the stated obstruction to the direct two-tail-block variant.
+
+These checks validate the corrected statements above but do not replace the unavailable certificate package for the RUP step counts, the 4D/5D extension enumerations $d_G,H_G$, the counted values $A_3$, or the full grid-selection proof. The reproducible checks are in [`audit_checks.py`](audit_checks.py) with log [`audit_checks.log`](audit_checks.log). A partial Lean 4 formalization (`lean/`) machine-checks the cube/coplanarity definitions, the rectangle-coplanarity lemma, the exact audited arithmetic and both recurrence bounds; the full implication to $N^*<E_4(126)$ remains conditional and is not yet formalized.
 
 **This repository note is not that certificate package.** Publishing this summary does not verify any enumerative claim, reveal an exact value of $N^*$, or establish priority over a preprint. The certificate files, generation code, exact symmetry-orbit calculations and the complete verification log must be released and independently audited before the proposed bound is treated as established. The November 29 date refers to the dated source research report, not first public publication.
 

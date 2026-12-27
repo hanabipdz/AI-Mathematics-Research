@@ -1,7 +1,8 @@
 # Public research on Graham's geometric Ramsey problem
 
-**AI research attribution:** OpenAI (ChatGPT)  
-**Literature and repository check:** December 27, 2026
+**AI research attribution:** OpenAI (ChatGPT), DeepSeek, and Kimi  
+**Literature and repository check:** December 27, 2026  
+**Independent audit of the companion note:** December 27, 2026
 
 This note concerns the least dimension $N^*$ of a binary hypercube in which every red-blue colouring of all pairs of cube vertices contains a monochromatic coplanar $K_4$. It distinguishes bounds for $N^*$, counts of avoiding colourings, related Ramsey problems, and definitions of the fixed large number $g_{64}$.
 
@@ -73,7 +74,7 @@ $$2\uparrow\uparrow7<E_4(126)<2\uparrow\uparrow8<2\uparrow\uparrow16.$$
 
 The dated manuscript predates the December 8 Furukawa submission; the earlier manuscript's date alone is not evidence of public priority. The proof strategy uses three shared tail blocks, a grid selection and a finite SAT-derived obstruction requiring only restricted cross-slice profile consistency, rather than full parallel-edge consistency throughout the six-dimensional configuration.
 
-Searches of arXiv, GitHub repository/commit/issue/code records, OEIS and public formalization catalogues did not identify a previously published proof of this proposed bound or the same specific three-tail-block method. Search coverage is necessarily incomplete. The argument is documented in [the companion research note](upper-bound.md), and its finite certificates and enumeration require independent verification. Until then it is a candidate improvement, not a certified record.
+Searches of arXiv, GitHub repository/commit/issue/code records, OEIS and public formalization catalogues did not identify a previously published proof of this proposed bound or the same specific three-tail-block method. Search coverage is necessarily incomplete. The argument is documented in [the companion research note](upper-bound.md). An independent audit on December 27, 2026 recomputed the displayed exact arithmetic and reconstructed the finite SAT models: the finite six-dimensional two-slice obstruction and the two-tail-block satisfiability witness were confirmed, and several ambiguous formulations in the companion note were corrected. The original RUP step counts, the 4D/5D extension enumerations and the unreleased certificate package still require independent replay. Reproducible checks are in [`audit_checks.py`](audit_checks.py), and a partial Lean 4 formalization of the audited geometry/arithmetic components is in [`lean/`](lean/README.md). Until then the proposed bound is a candidate improvement, not a certified record.
 
 The known lower bound remains $13$; neither the public works examined here nor the candidate upper bound determines $N^*$ exactly.
 

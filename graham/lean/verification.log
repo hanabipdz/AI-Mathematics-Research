@@ -1,0 +1,47 @@
+﻿Graham geometric Ramsey audit Lean verification log
+Date: 2026-12-27
+Lean: Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Pins: leanprover/lean4:v4.37.1; Mathlib v4.37.1 (lake-manifest.json)
+
+=== GrahamDefs ===
+lean -o GrahamDefs.olean GrahamDefs.lean
+exit=0
+=== GrahamGeometry ===
+lean -o GrahamGeometry.olean GrahamGeometry.lean
+exit=0
+=== GrahamArithmetic ===
+lean -o GrahamArithmetic.olean GrahamArithmetic.lean
+exit=0
+GrahamArithmetic.lean:254:22: warning: exponent 363 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+=== GrahamFinite ===
+lean -o GrahamFinite.olean GrahamFinite.lean
+exit=0
+=== GrahamAudit ===
+lean -o GrahamAudit.olean GrahamAudit.lean
+exit=0
+'Graham.rectangle_coplanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.E4_65536_eq_tower2_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.tower2_four._native.native_decide.ax_1_1]
+'Graham.tower2_7_lt_E4_126' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.tower2_four._native.native_decide.ax_1_1]
+'Graham.Urecord_lt_two_pow_154' depends on axioms: [propext, Graham.Urecord_lt_two_pow_154._native.native_decide.ax_1_1]
+'Graham.dmax_mul_Hmax_gt_K' depends on axioms: [Graham.dmax_mul_Hmax_gt_K._native.native_decide.ax_1_1]
+'Graham.two_pThree_add_six_lt' depends on axioms: [propext, Graham.two_pThree_add_six_lt._native.native_decide.ax_1_1]
+'Graham.fourTail_arithmetic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.threeTail_arithmetic_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.two_pThree_add_six_eq._native.native_decide.ax_1_1,
+ Graham.two_pThree_add_six_lt._native.native_decide.ax_1_1]
+'Graham.audited_arithmetic_conclusions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Graham.Urecord_lt_two_pow_154._native.native_decide.ax_1_1,
+ Graham.dmax_mul_Hmax_gt_K._native.native_decide.ax_1_1,
+ Graham.tower2_four._native.native_decide.ax_1_1,
+ Graham.two_pThree_add_six_eq._native.native_decide.ax_1_1,
+ Graham.two_pThree_add_six_lt._native.native_decide.ax_1_1]
