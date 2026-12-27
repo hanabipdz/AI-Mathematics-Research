@@ -6,6 +6,8 @@
 
 **Status:** Research draft. The argument below records a proposed numerical upper bound and its finite computational ingredients. Neither the entire argument nor the certificates have been independently replayed for this release. This is not a claim of a verified world record or an official OpenAI publication.
 
+**Erratum (December 27, 2026):** The archived four-tail-block compatibility generator encoded $C_{ij}(a-b)$ where the directed difference is $C_{ij}(b-a)$. The correct formula is printed below, but the archived compatibility certificates establish UNSAT only for the incorrectly encoded instances. Thus the capacity argument in Sections 2–3 and the intermediate bound $N^*<E_4(364)$ are unsupported by those certificates and are withdrawn as a claimed bound from that branch. They are retained for historical context only. The separate internal 3:2 exclusion and the three-tail-block model in Section 4, whose clauses are built from actual vertex pairs, do not use the erroneous compatibility constraints; the $E_4(126)$ candidate remains provisional pending independent verification.
+
 ## 1. Problem and proposed result
 
 Let $Q_n=\{0,1\}^n$, and let $N^*$ be the least dimension $n$ such that every red-blue colouring of the edges of the **complete graph** on $Q_n$ admits a monochromatic $K_4$ whose four vertices are coplanar in Euclidean space. In particular, this is not the ordinary Ramsey number of the cube graph, and it is not the fixed integer $g_{64}$ commonly called Graham's number.
@@ -14,15 +16,15 @@ Define the iterated exponentials by
 
 $$E_0(x)=x,\qquad E_{i+1}(x)=2^{E_i(x)}.$$
 
-The November 29 round-9 research report proposes the bounds
+The November 29 round-9 research report proposes the three-tail-block bound
 
-$$N^*<E_4(126)<E_4(364)<E_4(65536)=2\uparrow\uparrow8.$$
+$$N^*<E_4(126)<E_4(65536)=2\uparrow\uparrow8.$$
 
-More precisely, the proposed strongest bound lies strictly between $2\uparrow\uparrow7$ and $2\uparrow\uparrow8$. The preceding round-8 candidate was $E_4(9,362,624)$. A four-tail-block compatible-extension argument gives the intermediate candidate $E_4(364)$; a three-tail-block construction with weaker cross-slice profile consistency yields $E_4(126)$.
+More precisely, the proposed strongest bound lies strictly between $2\uparrow\uparrow7$ and $2\uparrow\uparrow8$. The preceding round-8 candidate was $E_4(9,362,624)$. The historical four-tail-block argument for $E_4(364)$ is withdrawn as noted above. The separate three-tail-block construction with weaker cross-slice profile consistency yields the provisional $E_4(126)$ candidate.
 
 For context, the independent preprint of Furukawa (submitted December 8, 2026, revised December 12) gives $N^*<2\uparrow\uparrow16$. See [the literature and GitHub timeline](public-research.md). The smaller numerical expression here is conditional on successful verification of the argument below.
 
-## 2. Compatible extensions of a four-dimensional direction colouring
+## 2. Compatible extensions of a four-dimensional direction colouring (historical, unsupported)
 
 When parallel edges have the same colour, encode their colours by nonzero signed direction vectors in $\{-1,0,1\}^d$, identifying $v$ and $-v$. For two nonzero directions $a,b$ with disjoint supports, the directions $a,b,a+b,a-b$ cannot all have the same colour in a colouring avoiding monochromatic coplanar rectangles.
 
@@ -30,7 +32,7 @@ Fix a four-dimensional direction colouring $F$. An extension is a rectangle-avoi
 
 $$P_i(a),\ P_j(a),\ C_{ij}(b),\ C_{ij}(b+a),\ C_{ij}(b-a).$$
 
-Each pair of extensions in a compatibility test receives its own independent cross-slice variables. The round-9 report records five reverse unit propagation (RUP) certificates:
+Each pair of extensions in a compatibility test receives its own independent cross-slice variables. The round-9 report records five reverse unit propagation (RUP) certificates. Only the first, the internal 3:2 exclusion, is unaffected by the sign error. The remaining four were generated for incorrect compatibility constraints:
 
 | Forbidden configuration | Reported RUP steps |
 | --- | ---: |
@@ -40,9 +42,9 @@ Each pair of extensions in a compatibility test receives its own independent cro
 | Four initial unit directions of one colour; compatible extensions both having opposite fifth unit colour | 14,048 |
 | Four initial unit directions split 3:1; compatible extensions both having majority fifth unit colour | 16,939 |
 
-Repeated extensions are permitted in the tests. Consequently, conditional on these certificates, a four-dimensional base of type 2:2 has no extension; type 3:1 can extend only with a majority fifth colour. Assign a capacity $r(F)=0$ when there is no extension, $r(F)=2$ when the four unit colours agree and an extension of the same fifth colour exists, and $r(F)=1$ otherwise. No $r(F)+1$ extensions of $F$ can then be mutually compatible.
+Repeated extensions are permitted in the tests. If the corrected compatibility instances could be certified, a four-dimensional base of type 2:2 has no extension; type 3:1 can extend only with a majority fifth colour. Assign a capacity $r(F)=0$ when there is no extension, $r(F)=2$ when the four unit colours agree and an extension of the same fifth colour exists, and $r(F)=1$ otherwise. No $r(F)+1$ extensions of $F$ can then be mutually compatible.
 
-## 3. Four-tail-block intermediate bound
+## 3. Four-tail-block intermediate bound (withdrawn; general recurrence retained)
 
 Consider a grid of slices over four shared tail variables. Suppose edges within a slice and between any ordered pair of slices depend on the corresponding tail differences. In each column with $M=1+\sum_F r(F)$ rows, some base colouring $F$ appears in at least $r(F)+1$ rows. Record $F$, these row positions, and the intervening vertical profiles. If $D_F$ denotes the number of extensions of $F$, there are at most
 
@@ -75,7 +77,7 @@ For $t$ tail blocks in general, choose recursively
 $$s_0=0,\quad q_i=2^{p+s_{i-1}},\quad
 s_i=s_{i-1}+1+\frac{3^{t-i}q_i^2-q_i}{2}\quad(1\le i\le t).$$
 
-From each block, the pigeonhole argument selects two distinct words whose equal-endpoint profiles agree. Equal-prefix edge profiles need only nonzero unsigned directions; unequal-prefix profiles use signed differences. This is the source of the profile count in the recurrence. The blocks are on disjoint coordinate sets, preserving the affine rectangle configuration. For $t=4$, the reported integer estimate $s_i\le 2^{2(p+s_{i-1})+4}$ and $Z_i=2(p+s_i)+6$ yield $Z_i\le2^{Z_{i-1}}$. Hence the proposed intermediate bound is $N^*<E_4(364)$.
+From each block, the pigeonhole argument selects two distinct words whose equal-endpoint profiles agree. Equal-prefix edge profiles need only nonzero unsigned directions; unequal-prefix profiles use signed differences. This is the source of the profile count in the recurrence. The blocks are on disjoint coordinate sets, preserving the affine rectangle configuration. For $t=4$, the reported integer estimate $s_i\le 2^{2(p+s_{i-1})+4}$ and $Z_i=2(p+s_i)+6$ yield $Z_i\le2^{Z_{i-1}}$. This arithmetic would give $N^*<E_4(364)$ if the corrected compatibility claims were established; the archived certificates do not establish them. The general profile-count recurrence does not depend on the erroneous compatibility generator.
 
 ## 4. Three-tail-block improvement
 
@@ -83,7 +85,7 @@ From each block, the pigeonhole argument selects two distinct words whose equal-
 
 Take two five-dimensional slices sharing the same internal direction colouring $P$. Each slice has two prefix variables $A,B$ and three tail variables. Cross-slice edge colours, once the two endpoint prefixes are fixed, depend only on the three-dimensional signed tail difference. When the endpoint prefixes agree, require the profile to be independent of their common prefix. When the prefixes differ, require no analogous translation invariance in the prefix directions.
 
-The report claims that these conditions already force a monochromatic coplanar $K_4$. The finite model shares the 121 internal direction variables and indexes cross-slice variables by endpoint prefixes and tail differences, identifying the four same-prefix profiles. It contains 553 colour variables. Every disjoint-support rectangle of the six-dimensional cube contributes clauses excluding its six edges all red or all blue.
+The report claims that these conditions already force a monochromatic coplanar $K_4$. The finite model shares the 121 internal direction variables and indexes cross-slice variables by endpoint prefixes and tail differences, identifying the four same-prefix profiles. It contains 553 colour variables before the same-prefix identifications. Every disjoint-support rectangle of the six-dimensional cube contributes clauses excluding its six edges all red or all blue.
 
 The 3:2 exclusion above reduces the unit-direction patterns (up to overall colour and relevant coordinate symmetries) to the following three certificates:
 
@@ -143,9 +145,9 @@ The original report also records a satisfying assignment for the analogous two-t
 
 ## 6. Reproducibility and limitations
 
-The source research package describes a verifier that reconstructs eight CNF instances, checks the RUP proofs, checks the two-tail-block assignment, re-enumerates the extension counts, and recomputes the numerical inequalities. It uses Python 3 and a C++20 compiler; the certificate checker does not need a SAT solver.
+The source research package describes a verifier that reconstructs eight CNF instances (including four affected compatibility instances), checks the RUP proofs, checks the two-tail-block assignment, re-enumerates the extension counts, and recomputes the numerical inequalities. It uses Python 3 and a C++20 compiler; the certificate checker does not need a SAT solver.
 
-The numerical calculations for $M,U,b,J,h,c,p$ and the comparisons $U<2^{154}$ and $2p+6<2^{126}$ were independently recomputed using exact integer arithmetic when preparing this note; this only verifies arithmetic conditional on the stated enumeration counts.
+The numerical calculations for $M,U,b,J,h,c,p$ and the comparisons $U<2^{154}$ and $2p+6<2^{126}$ were independently recomputed using exact integer arithmetic when preparing this note; this only verifies arithmetic conditional on the stated enumeration counts, and cannot repair the compatibility encoding.
 
 **This repository note is not that certificate package.** Publishing this summary does not verify any enumerative claim, reveal an exact value of $N^*$, or establish priority over a preprint. The certificate files, generation code, exact symmetry-orbit calculations and the complete verification log must be released and independently audited before the proposed bound is treated as established. The November 29 date refers to the dated source research report, not first public publication.
 
