@@ -1,3 +1,5 @@
+> **Historical snapshot.** The current candidate argument is [R149](r149/upper-bound.md), with a [replayable verification package](r149/README.md). The text below preserves the earlier research record.
+
 # Graham's geometric Ramsey problem: a candidate upper bound
 
 **AI research attribution:** OpenAI (ChatGPT)  

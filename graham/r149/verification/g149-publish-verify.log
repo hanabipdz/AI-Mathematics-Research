@@ -1,0 +1,93 @@
+base 1130 bit 1 D 2687 labels 60 bound 13
+base 1146 bit 1 D 2346 labels 68 bound 11
+base 1240 bit 1 D 6552 labels 275 bound 21
+base 1241 bit 1 D 4628 labels 280 bound 10
+base 1273 bit 1 D 3327 labels 51 bound 9
+base 1424 bit 1 D 9894 labels 442 bound 29
+base 1430 bit 1 D 5565 labels 53 bound 8
+base 1488 bit 1 D 9990 labels 654 bound 13
+base 1489 bit 1 D 12056 labels 126 bound 10
+base 1494 bit 1 D 9695 labels 60 bound 6
+base 1055 bit 1 D 2386 labels 119 bound 19
+base 1055 bit 0 D 2386 labels 67 bound 14
+base 1087 bit 1 D 792 labels 49 bound 9
+base 1087 bit 0 D 792 labels 42 bound 6
+base 1114 bit 1 D 6859 labels 205 bound 31
+base 1114 bit 0 D 6859 labels 147 bound 21
+base 1115 bit 1 D 4838 labels 180 bound 19
+base 1115 bit 0 D 4838 labels 178 bound 20
+base 1567 bit 1 D 5272 labels 123 bound 22
+base 1567 bit 0 D 5272 labels 206 bound 25
+base 1581 bit 1 D 1954 labels 51 bound 12
+base 1581 bit 0 D 1954 labels 51 bound 15
+base 1135 bit 1 D 1832 labels 64 bound 13
+base 1135 bit 0 D 1832 labels 51 bound 13
+base 1147 bit 1 D 1686 labels 28 bound 10
+base 1147 bit 0 D 1686 labels 34 bound 13
+base 1215 bit 1 D 2262 labels 31 bound 15
+base 1215 bit 0 D 2262 labels 48 bound 12
+base 1257 bit 1 D 4330 labels 97 bound 18
+base 1257 bit 0 D 4330 labels 113 bound 23
+base 1259 bit 1 D 3008 labels 92 bound 12
+base 1259 bit 0 D 3008 labels 152 bound 26
+base 1363 bit 1 D 7352 labels 151 bound 12
+base 1363 bit 0 D 7352 labels 506 bound 49
+base 1822 bit 1 D 7836 labels 99 bound 12
+base 1822 bit 0 D 7836 labels 392 bound 41
+base 1371 bit 1 D 5628 labels 131 bound 15
+base 1371 bit 0 D 5628 labels 177 bound 36
+base 1391 bit 1 D 6456 labels 95 bound 15
+base 1391 bit 0 D 6456 labels 219 bound 37
+base 1844 bit 1 D 5084 labels 135 bound 18
+base 1844 bit 0 D 5084 labels 223 bound 42
+base 1725 bit 1 D 2246 labels 26 bound 6
+base 1725 bit 0 D 2246 labels 110 bound 20
+base 1276 bit 1 D 5182 labels 117 bound 8
+base 1276 bit 0 D 5182 labels 222 bound 30
+base 1399 bit 1 D 5562 labels 42 bound 8
+base 1399 bit 0 D 5562 labels 151 bound 28
+base 1407 bit 1 D 6516 labels 45 bound 15
+base 1407 bit 0 D 6516 labels 117 bound 23
+base 1428 bit 1 D 5962 labels 145 bound 14
+base 1428 bit 0 D 5962 labels 293 bound 53
+base 1436 bit 1 D 2616 labels 69 bound 6
+base 1436 bit 0 D 2616 labels 196 bound 27
+base 1641 bit 1 D 3504 labels 86 bound 9
+base 1641 bit 0 D 3504 labels 108 bound 26
+base 1645 bit 1 D 2300 labels 31 bound 4
+base 1645 bit 0 D 2300 labels 74 bound 17
+base 1647 bit 1 D 1698 labels 36 bound 7
+base 1647 bit 0 D 1698 labels 70 bound 20
+base 1940 bit 1 D 6282 labels 90 bound 8
+base 1940 bit 0 D 6282 labels 485 bound 66
+base 1900 bit 1 D 6502 labels 31 bound 4
+base 1900 bit 0 D 6502 labels 272 bound 31
+base 1766 bit 1 D 17748 labels 140 bound 14
+base 1766 bit 0 D 17748 labels 646 bound 70
+base 1495 bit 1 D 12056 labels 43 bound 7
+base 1495 bit 0 D 12056 labels 203 bound 37
+base 1941 bit 1 D 3460 labels 55 bound 6
+base 1941 bit 0 D 3460 labels 134 bound 32
+base 1902 bit 1 D 4438 labels 18 bound 4
+base 1902 bit 0 D 4438 labels 141 bound 29
+base 1775 bit 1 D 8304 labels 33 bound 9
+base 1775 bit 0 D 8304 labels 193 bound 33
+All 1024 mixed-unit bases checked, 243 feasible, 42 representatives
+100 proofs checked
+200 proofs checked
+300 proofs checked
+400 proofs checked
+500 proofs checked
+600 proofs checked
+700 proofs checked
+800 proofs checked
+900 proofs checked
+1000 proofs checked
+1100 proofs checked
+1200 proofs checked
+1300 proofs checked
+1400 proofs checked
+1500 proofs checked
+1600 proofs checked
+1700 proofs checked
+Verified 1771 RUP certificates 1875563 RUP steps
