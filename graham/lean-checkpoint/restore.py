@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import zipfile
+import shutil
 
 root = Path(__file__).resolve().parent
 parts = sorted((root / "source-parts").glob("GrahamLean-source.zip.part*"))
@@ -33,4 +34,9 @@ with zipfile.ZipFile(archive) as z:
         if not path.is_relative_to(destination.resolve()):
             raise SystemExit("Unsafe archive path")
     z.extractall(destination)
-print(f"Restored project to {destination / 'GrahamLean'}")
+project = destination / "GrahamLean"
+for name in ("PhysicalSlices.lean", "PhysicalAudit.lean"):
+    shutil.copy2(root / "Graham" / name, project / "Graham" / name)
+for name in ("README.md", "PROGRESS-20261229-R152.md", "AXIOMS-PHYSICAL-R152.log"):
+    shutil.copy2(root / name, project / name)
+print(f"Restored project to {project}")

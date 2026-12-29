@@ -1,0 +1,3 @@
+'Graham.fivePoint_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.gridHorizontal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.physicalSliceSystem' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

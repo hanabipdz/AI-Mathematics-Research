@@ -6,7 +6,7 @@ N* < E3(34952) < E4(15.1), with E0(x) = x and E(k+1)(x) = 2^Ek(x).
 
 **Status: incomplete.** The main theorem still depends on `sorryAx`.
 The source is a research checkpoint and must not be cited as a completed Lean
-proof. See `PROGRESS-20261229-R151.md` for the remaining obligations.
+proof. See `PROGRESS-20261229-R152.md` for the remaining obligations.
 
 ## Build
 
@@ -20,6 +20,11 @@ run the following from the project directory.
     lake build Graham.CellAssembly Graham.GeometricProfiles Graham.ProjectionEvaluation Graham.IncidentEdges Graham.PolicyProof
     lake env lean Graham/Audit.lean
     lake env lean Graham/ProgressAudit.lean
+
+The R152 overlay adds the physical slice construction. After restoration run
+
+    lake build Graham.PhysicalSlices
+    lake env lean Graham/PhysicalAudit.lean
 
 The generated certificate modules are large and require substantial disk
 space and memory. Some proofs use `native_decide`, so `Lean.ofReduceBool`
@@ -37,3 +42,6 @@ This repository checkpoint includes a browsable copy of the smaller Lean
 modules. The split source archive contains the complete project, including
 the large certificate modules. Run `python3 restore.py` in the checkpoint
 directory to reconstruct the project under `restored/GrahamLean/`.
+
+The split archive is the R151 base. The restoration script also installs the
+R152 source and documentation from this directory.
