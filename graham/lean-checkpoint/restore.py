@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Verify and restore the complete Lean source archive."""
+from pathlib import Path
+import hashlib
+import zipfile
+
+root = Path(__file__).resolve().parent
+parts = sorted((root / "source-parts").glob("GrahamLean-source.zip.part*"))
+if not parts:
+    raise SystemExit("No archive parts found")
+expected = {}
+for line in (root / "SHA256SUMS").read_text().splitlines():
+    digest, name = line.split(maxsplit=1)
+    expected[name.strip()] = digest
+archive = root / "GrahamLean-source.zip"
+digest = hashlib.sha256()
+with archive.open("wb") as out:
+    for part in parts:
+        data = part.read_bytes()
+        name = part.relative_to(root).as_posix()
+        if hashlib.sha256(data).hexdigest() != expected.get(name):
+            raise SystemExit(f"Checksum mismatch: {name}")
+        digest.update(data)
+        out.write(data)
+if digest.hexdigest() != (root / "ARCHIVE_SHA256").read_text().strip():
+    raise SystemExit("Archive checksum mismatch")
+destination = root / "restored"
+if destination.exists():
+    raise SystemExit("restored already exists; move it before restoring")
+with zipfile.ZipFile(archive) as z:
+    for entry in z.infolist():
+        path = (destination / entry.filename).resolve()
+        if not path.is_relative_to(destination.resolve()):
+            raise SystemExit("Unsafe archive path")
+    z.extractall(destination)
+print(f"Restored project to {destination / 'GrahamLean'}")
