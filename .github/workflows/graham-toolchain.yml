@@ -1,0 +1,37 @@
+name: Prepare Lean 4.19 verification environment
+on:
+  push:
+    branches: [graham-lean-toolchain-20261230]
+    paths: [.github/workflows/graham-toolchain.yml]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          mkdir -p /tmp/graham-env
+          cp graham/lean-checkpoint/{lakefile.toml,lean-toolchain} /tmp/graham-env/
+          cd /tmp/graham-env
+          lake update
+          lake exe cache get
+      - name: Package toolchain and dependencies
+        run: |
+          mkdir -p /tmp/env-parts
+          tar -C "$HOME/.elan/toolchains" -cf - . | zstd -T2 -3 -o /tmp/env-parts/toolchain.tar.zst
+          tar -C /tmp/graham-env --exclude='.git' --exclude='*/.git' -cf - .lake lake-manifest.json | zstd -T2 -3 | split -b 256M -d -a 3 - /tmp/env-parts/mathlib.tar.zst.part
+          sha256sum /tmp/env-parts/* > /tmp/env-parts/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-toolchain-and-mathlib
+          path: /tmp/env-parts/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
