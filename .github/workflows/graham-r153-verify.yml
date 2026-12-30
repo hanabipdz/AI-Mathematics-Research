@@ -18,7 +18,7 @@ jobs:
           import base64, hashlib, pathlib, zipfile
           root = pathlib.Path('graham/lean-r153-verification')
           data = base64.b64decode(''.join(p.read_text().strip() for p in sorted(root.glob('overlay.b64.*'))), validate=True)
-          assert hashlib.sha256(data).hexdigest() == 'b91159788fd451fc7aca2cef688f192d24ffc87e86cd5b7e80294cac229bfe0'
+          assert hashlib.sha256(data).hexdigest() == 'b91159788fd451fc7aca2cef688f192d7db5e80294cac229bfe0'
           archive = pathlib.Path('/tmp/overlay.zip')
           archive.write_bytes(data)
           dest = pathlib.Path('graham/lean-checkpoint/restored/GrahamLean').resolve()
