@@ -69,7 +69,11 @@ jobs:
             exit 1
           fi
           git merge-base --is-ancestor "$expected" HEAD
-          cp graham/lean-checkpoint/restored/GrahamLean/final-audit.log graham/lean-checkpoint/R156-AUDIT.log
+          cp graham/lean-checkpoint/restored/GrahamLean/final-audit.log "$RUNNER_TEMP/R156-AUDIT.log"
+          printf '\nVerification: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/R156-AUDIT.log"
+          git checkout -B publish-r156 "$expected"
+          git checkout "$GITHUB_SHA" -- graham/lean-checkpoint/R156 graham/lean-checkpoint/restore.py graham/lean-checkpoint/README.md
+          cp "$RUNNER_TEMP/R156-AUDIT.log" graham/lean-checkpoint/R156-AUDIT.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f graham/lean-checkpoint/R156-AUDIT.log
