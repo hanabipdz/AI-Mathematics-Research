@@ -1,0 +1,67 @@
+name: Verify Graham R155 in shards
+on:
+  push:
+    branches: [graham-r155-sharded-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore source
+        run: python3 graham/lean-checkpoint/restore.py
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake update
+          lake exe cache get
+      - name: Compile shard
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: lake env python3 ../../ci/build-shard.py shard ${{ matrix.index }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graham-part-${{ matrix.index }}
+          path: graham/lean-checkpoint/restored/GrahamLean/part-${{ matrix.index }}.tar
+          compression-level: 1
+          retention-days: 3
+  audit:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore source
+        run: python3 graham/lean-checkpoint/restore.py
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake update
+          lake exe cache get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: graham-part-*
+          path: graham/lean-checkpoint/restored/GrahamLean/parts
+      - name: Merge and audit
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          python3 ../../ci/merge-shards.py
+          lake env python3 ../../ci/build-shard.py final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graham-final-audit
+          path: graham/lean-checkpoint/restored/GrahamLean/final-audit.log
