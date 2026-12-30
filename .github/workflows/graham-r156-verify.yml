@@ -1,0 +1,57 @@
+name: Verify Graham R156
+on:
+  push:
+    branches: [graham-r156-candidate-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for R155 shard verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time
+          for _ in range(600):
+              raw = subprocess.check_output(["gh", "api", "repos/${{ github.repository }}/actions/runs/52771149847/jobs?per_page=100"])
+              jobs = [j for j in json.loads(raw)["jobs"] if j["name"].startswith("shard (")]
+              if any(j["conclusion"] not in (None, "success") for j in jobs):
+                  raise SystemExit("An R155 shard failed")
+              if len(jobs) == 13 and all(j["conclusion"] == "success" for j in jobs):
+                  break
+              time.sleep(30)
+          else:
+              raise SystemExit("Timed out waiting for R155 shards")
+          PY
+      - name: Restore source
+        run: python3 graham/lean-checkpoint/restore.py
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake update
+          lake exe cache get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: graham-part-*
+          run-id: 52771149847
+          github-token: ${{ github.token }}
+          path: graham/lean-checkpoint/restored/GrahamLean/parts
+      - name: Compile and audit R156
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          python3 ../../ci/merge-shards.py
+          lake env python3 ../../ci/build-shard.py final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graham-r156-audit
+          path: graham/lean-checkpoint/restored/GrahamLean/final-audit.log

@@ -14,7 +14,8 @@ deps = {}
 def visit(p):
     if p in deps:
         return
-    source = (root / p).read_text()
+    with (root / p).open("rb") as f:
+        source = f.read(65536).decode("utf-8", errors="replace")
     imports = set()
     for line in re.findall(r"^import (.+)$", source, re.M):
         imports.update(x.replace(".", "/") + ".lean" for x in line.split()
