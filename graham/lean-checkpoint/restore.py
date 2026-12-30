@@ -4,6 +4,8 @@ from pathlib import Path
 import hashlib
 import zipfile
 import shutil
+import subprocess
+import sys
 
 root = Path(__file__).resolve().parent
 parts = sorted((root / "source-parts").glob("GrahamLean-source.zip.part*"))
@@ -39,4 +41,13 @@ for name in ("PhysicalSlices.lean", "PhysicalAudit.lean"):
     shutil.copy2(root / "Graham" / name, project / "Graham" / name)
 for name in ("README.md", "PROGRESS-20261229-R152.md", "AXIOMS-PHYSICAL-R152.log"):
     shutil.copy2(root / name, project / name)
-print(f"Restored project to {project}")
+overlay = root / "continuation-r155.zip"
+if hashlib.sha256(overlay.read_bytes()).hexdigest() != (root / "R155_SHA256").read_text().strip():
+    raise SystemExit("R155 overlay checksum mismatch")
+with zipfile.ZipFile(overlay) as z:
+    for entry in z.infolist():
+        if not (project / entry.filename).resolve().is_relative_to(project.resolve()):
+            raise SystemExit("Unsafe overlay path")
+    z.extractall(project)
+subprocess.run([sys.executable, str(project / "generate_lrat_fast.py")], check=True)
+print(f"Restored R155 project to {project}")
