@@ -4,7 +4,7 @@ on:
     branches: [graham-r156-candidate-20261230]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   verify:
@@ -55,3 +55,20 @@ jobs:
         with:
           name: graham-r156-audit
           path: graham/lean-checkpoint/restored/GrahamLean/final-audit.log
+
+      - name: Publish verified checkpoint
+        run: |
+          set -euo pipefail
+          target=refs/heads/graham-lean-checkpoint-20261229
+          expected=be928b32a846b886c4986cfac8ece57663e3c3c1
+          actual=$(git ls-remote origin "$target" | cut -f1)
+          if [ "$actual" != "$expected" ]; then
+            echo "Checkpoint changed. Publication stopped for review."
+            exit 1
+          fi
+          cp graham/lean-checkpoint/restored/GrahamLean/final-audit.log graham/lean-checkpoint/R156-AUDIT.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f graham/lean-checkpoint/R156-AUDIT.log
+          git commit -m "Record successful Graham R156 Lean audit"
+          git push origin "HEAD:$target"
