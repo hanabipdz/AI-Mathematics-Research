@@ -1,0 +1,31 @@
+name: Verify Graham R155
+on:
+  push:
+    branches: [graham-r155-audit-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore R155 source
+        run: python3 graham/lean-checkpoint/restore.py
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake update
+          lake exe cache get
+      - name: Build and audit
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          set -o pipefail
+          lake build Graham
+          lake env lean Graham/MainAudit.lean | tee final-audit.log
+          if grep -E 'sorryAx|error:' final-audit.log; then exit 1; fi
