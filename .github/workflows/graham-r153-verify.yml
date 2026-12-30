@@ -25,6 +25,12 @@ jobs:
           with zipfile.ZipFile(archive) as z:
               assert all((dest / n).resolve().is_relative_to(dest) for n in z.namelist())
               z.extractall(dest)
+          p = dest / 'Graham/PolicyNumbers.lean'
+          src = p.read_text()
+          old = '  have hm : (k.2, fastGroupValues (0,k.2)) ∈ keyTable :=\n    List.mem_map.mpr ⟨k.2, (policyKeys_mem _).mpr hu, rfl⟩'
+          new = '  have hm : (k.2, fastGroupValues (0,k.2)) ∈ keyTable := by\n    unfold keyTable\n    exact List.mem_map.mpr ⟨k.2, (policyKeys_mem _).mpr hu, rfl⟩'
+          assert old in src
+          p.write_text(src.replace(old, new))
           PY
       - name: Install Lean
         run: |
