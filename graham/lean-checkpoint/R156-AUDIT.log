@@ -1,0 +1,8 @@
+Graham.nstar_integer_bound : Graham.Nstar < Graham.tower 3 34952
+Graham.nstar_published_bound : Graham.Nstar < Graham.tower 16 1
+Graham.nstar_real_tower_bound : ↑Graham.Nstar < Graham.realTower 4 (151 / 10)
+'Graham.nstar_integer_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Graham.nstar_published_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Graham.nstar_real_tower_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+
+Verification: https://github.com/hanabipdz/AI-Mathematics-Research/actions/runs/52773191524

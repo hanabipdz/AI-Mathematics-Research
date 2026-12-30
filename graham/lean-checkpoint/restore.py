@@ -50,4 +50,10 @@ with zipfile.ZipFile(overlay) as z:
             raise SystemExit("Unsafe overlay path")
     z.extractall(project)
 subprocess.run([sys.executable, str(project / "generate_lrat_fast.py")], check=True)
-print(f"Restored R155 project to {project}")
+for src, dest in (("TowerFacts.lean", "Graham/TowerFacts.lean"),
+                  ("FinalR156.lean", "Graham/FinalR156.lean"),
+                  ("Graham.lean", "Graham.lean"),
+                  ("MainAudit.lean", "Graham/MainAudit.lean"),
+                  ("README.md", "README-R156.md")):
+    shutil.copy2(root / "R156" / src, project / dest)
+print(f"Restored R156 project to {project}")
