@@ -1,27 +1,31 @@
-# 葛立恒共面同色四点问题的坐标归约
+# 葛立恒共面同色四点问题
 
-本分支保存 Furukawa 方法的 Lean 4.19.0 条件归约。三个源文件已使用 mathlib v4.19.0 编译。定理的公理审计仅包含 `propext`、`Classical.choice`、`Quot.sound`。
+本目录给出 Furukawa 方法的坐标归约和六维平行边引理的完整 Lean 证明。使用 Lean 4.19.0、mathlib v4.19.0 本地编译通过。
 
-- `GrahamFurukawa.placed_shift` 证明省略指定位置后的两种坐标放置在同步翻转时相等。
-- `GrahamFurukawa.parallel_colour` 证明各副本的着色一致时，同向平行边在基准副本上同色。
-- `GrahamFurukawa.placed_rect` 证明坐标放置保持矩形。
-- `GrahamFurukawa.pairIndex_64_card` 证明 64 个顶点的无序边共有 2016 条。
-- `GrahamFurukawa.forces_of_ramseyEdges` 从六维平行边引理和 12 元 Ramsey 性质推出原题在给定维数成立。
-- `GrahamFurukawa.nstar_le_of_ramseyEdges` 给出对应的条件上界。
+- `FurukawaShift`、`FurukawaLift` 证明坐标平移、平行边同色和矩形保持。
+- `FurukawaEdges` 将 12 元 Ramsey 性质的颜色编码精确化为 2016 个无序边。
+- `FurukawaDirection`、`FurukawaDirections` 证明平行边与带符号方向两种表述等价。
+- `FurukawaNormalize` 证明坐标置换与颜色互换允许归一化。
+- `FurukawaSeedData`、`FurukawaSeedCheck` 检查 1771 个方向约束对应的矩形。
+- `FurukawaSeedCNF`、`FurukawaCertificate` 使用经 Lean LRAT 检查器核验的证书证明 `ParallelSeed`。
 
-**尚未完成** `ParallelSeed` 的证明、`Ramsey12Edges` 的显式上界及数值比较。条件定理尚未证明 `Nstar < 2↑↑16`。最初的 `Ramsey12` 使用有序顶点对和对角线，`Ramsey12Edges` 则采用 2016 条无向边作为颜色编码。
+**当前范围** 六维引理已证明。此路线尚未在 Lean 中完成 12 元超图 Ramsey 的显式数值界，因此 `forces_of_ramseyEdges` 仍带 Ramsey 性质假设。原检查点的另一条上界路线保存在 `graham/lean-checkpoint`。
 
 ## 复验
 
-在原 GrahamLean 项目根目录将三个文件复制到 `Graham/`。使用 Lean 4.19.0 和 mathlib v4.19.0：
+先按 `graham/lean-checkpoint/restore.py` 恢复 GrahamLean 项目，再运行
 
-    lake build Graham.Basic
-    lake build Graham.FurukawaShift
-    lake build Graham.FurukawaLift
-    lake env lean Graham/FurukawaEdges.lean
+```sh
+python3 graham/lean-furukawa/restore-seed.py graham/lean-checkpoint/restored/GrahamLean
+cd graham/lean-checkpoint/restored/GrahamLean
+lake update
+lake exe cache get
+lake build Graham.FurukawaCertificate
+lake env lean Graham/FurukawaCertificate.lean
+```
+
+`restore-seed.py` 校验压缩包和解压后 LRAT 证书的 SHA-256。六维引理的公理审计为 `propext`、`Classical.choice`、`Lean.ofReduceBool`、`Quot.sound`。其中 `Lean.ofReduceBool` 来自 `native_decide`。
 
 ## 参考
 
-Koki Furukawa, *On the geometric Ramsey problem of Graham and Rothschild*, arXiv:2612.14694，2026 年 12 月 8 日首次提交，见 https://arxiv.org/abs/2612.14694 。论文报告的上界为 2↑↑16，结论依赖 Lavrov、Lee、Mackey 的六维平行边引理。
-
-本分支保留独立的条件归约，原有上界检查点尚未替换。
+Koki Furukawa, *On the geometric Ramsey problem of Graham and Rothschild*, arXiv:2612.14694，2026 年 12 月 8 日首次提交。论文报告的上界为 2↑↑16。六维平行边引理出自 Lavrov、Lee、Mackey。
