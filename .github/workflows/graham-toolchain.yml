@@ -22,16 +22,213 @@ jobs:
           cd /tmp/graham-env
           lake update
           lake exe cache get
-      - name: Package toolchain and dependencies
+      - name: Split verification environment
+        id: pack
         run: |
-          mkdir -p /tmp/env-parts
-          tar -C "$HOME/.elan/toolchains" -cf - . | zstd -T2 -3 -o /tmp/env-parts/toolchain.tar.zst
-          tar -C /tmp/graham-env --exclude='.git' --exclude='*/.git' -cf - .lake lake-manifest.json | zstd -T2 -3 | split -b 256M -d -a 3 - /tmp/env-parts/mathlib.tar.zst.part
-          sha256sum /tmp/env-parts/* > /tmp/env-parts/SHA256SUMS
+          mkdir -p /tmp/env-parts /tmp/env-bundle
+          ln -s "$HOME/.elan/toolchains" /tmp/env-bundle/toolchains
+          ln -s /tmp/graham-env/.lake /tmp/env-bundle/.lake
+          ln -s /tmp/graham-env/lake-manifest.json /tmp/env-bundle/lake-manifest.json
+          tar -h -C /tmp/env-bundle --exclude='.git' --exclude='*/.git' -cf - . | zstd -T2 -3 | split -b 96M -d -a 3 - /tmp/env-parts/part
+          cd /tmp/env-parts
+          sha256sum part* > SHA256SUMS
+          count=$(find . -name 'part*' | wc -l)
+          test "$count" -le 24
+          echo "count=$count" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: lean-toolchain-and-mathlib
-          path: /tmp/env-parts/
+          name: lean-environment-checksums
+          path: /tmp/env-parts/SHA256SUMS
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 0 }}
+        with:
+          name: lean-environment-part-000
+          path: /tmp/env-parts/part000
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 1 }}
+        with:
+          name: lean-environment-part-001
+          path: /tmp/env-parts/part001
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 2 }}
+        with:
+          name: lean-environment-part-002
+          path: /tmp/env-parts/part002
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 3 }}
+        with:
+          name: lean-environment-part-003
+          path: /tmp/env-parts/part003
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 4 }}
+        with:
+          name: lean-environment-part-004
+          path: /tmp/env-parts/part004
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 5 }}
+        with:
+          name: lean-environment-part-005
+          path: /tmp/env-parts/part005
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 6 }}
+        with:
+          name: lean-environment-part-006
+          path: /tmp/env-parts/part006
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 7 }}
+        with:
+          name: lean-environment-part-007
+          path: /tmp/env-parts/part007
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 8 }}
+        with:
+          name: lean-environment-part-008
+          path: /tmp/env-parts/part008
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 9 }}
+        with:
+          name: lean-environment-part-009
+          path: /tmp/env-parts/part009
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 10 }}
+        with:
+          name: lean-environment-part-010
+          path: /tmp/env-parts/part010
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 11 }}
+        with:
+          name: lean-environment-part-011
+          path: /tmp/env-parts/part011
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 12 }}
+        with:
+          name: lean-environment-part-012
+          path: /tmp/env-parts/part012
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 13 }}
+        with:
+          name: lean-environment-part-013
+          path: /tmp/env-parts/part013
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 14 }}
+        with:
+          name: lean-environment-part-014
+          path: /tmp/env-parts/part014
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 15 }}
+        with:
+          name: lean-environment-part-015
+          path: /tmp/env-parts/part015
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 16 }}
+        with:
+          name: lean-environment-part-016
+          path: /tmp/env-parts/part016
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 17 }}
+        with:
+          name: lean-environment-part-017
+          path: /tmp/env-parts/part017
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 18 }}
+        with:
+          name: lean-environment-part-018
+          path: /tmp/env-parts/part018
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 19 }}
+        with:
+          name: lean-environment-part-019
+          path: /tmp/env-parts/part019
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 20 }}
+        with:
+          name: lean-environment-part-020
+          path: /tmp/env-parts/part020
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 21 }}
+        with:
+          name: lean-environment-part-021
+          path: /tmp/env-parts/part021
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 22 }}
+        with:
+          name: lean-environment-part-022
+          path: /tmp/env-parts/part022
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.count) > 23 }}
+        with:
+          name: lean-environment-part-023
+          path: /tmp/env-parts/part023
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
