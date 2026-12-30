@@ -1,0 +1,43 @@
+name: Verify Graham Lean R153
+on:
+  push:
+    branches: [graham-lean-r153-verification-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore source and apply R153 overlay
+        run: |
+          python3 graham/lean-checkpoint/restore.py
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, zipfile
+          root = pathlib.Path('graham/lean-r153-verification')
+          data = base64.b64decode(''.join(p.read_text().strip() for p in sorted(root.glob('overlay.b64.*'))), validate=True)
+          assert hashlib.sha256(data).hexdigest() == 'b91159788fd451fc7aca2cef688f192d24ffc87e86cd5b7e80294cac229bfe0'
+          archive = pathlib.Path('/tmp/overlay.zip')
+          archive.write_bytes(data)
+          dest = pathlib.Path('graham/lean-checkpoint/restored/GrahamLean').resolve()
+          with zipfile.ZipFile(archive) as z:
+              assert all((dest / n).resolve().is_relative_to(dest) for n in z.namelist())
+              z.extractall(dest)
+          PY
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake update
+          lake exe cache get
+      - name: Build and audit
+        working-directory: graham/lean-checkpoint/restored/GrahamLean
+        run: |
+          lake build Graham.Reduction
+          lake env lean Graham/FinalAudit.lean | tee final-audit.log
+          if grep -E 'sorryAx|error:' final-audit.log; then exit 1; fi
