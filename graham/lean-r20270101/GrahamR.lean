@@ -11,4 +11,6 @@ import GrahamR.PhysicalCompatibility
 import Graham.MaskTransport
 import GrahamR.PhysicalRecords
 import GrahamR.PhysicalJoint
+import GrahamR.ConcreteCapacity
+import Graham.CapacityFinal
 import Graham.CapacityCoverRUP

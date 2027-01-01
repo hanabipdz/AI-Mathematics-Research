@@ -15,4 +15,6 @@ import GrahamR
 #print axioms GrahamR.physical_family_side_capacity
 #print axioms GrahamR.physical_record_injective
 #print axioms GrahamR.physical_joint_record_injective
+#print axioms Graham.capacity_final_bound
 #print axioms Graham.capacity_cover_correct_rup
+#print axioms GrahamR.physical_capacity_1902
