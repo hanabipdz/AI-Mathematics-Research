@@ -23,6 +23,7 @@ $$
 | `Graham/MaskTransport.lean`、`MaskedExtraction.lean`、`VerticalProfile.lean` | 掩码合并、切片颜色一致性与局部证书迁移 |
 | `GrahamR/PhysicalMasked.lean`、`PhysicalCompatibility.lean` | 从物理角点与切片一致性构造两层相容证书 |
 | `GrahamR/PhysicalFamily.lean`、`PhysicalRecords.lean` | 物理前缀族的容量界与记录单射条件 |
+| `GrahamR/PhysicalJoint.lean` | 两个物理前缀族的联合记录单射 |
 | `GrahamR/CapacityRecords.lean` | 单侧与联合容量对记录的约束 |
 | `GrahamR/BudgetData.lean`、`Budget.lean`、`GridBudget.lean` | 432 行整数预算、双计数与密度界 |
 | `Graham/CapacityData.lean`、`CapacityCoverRUP.lean` | 内部码 1902 的语义对应与具体覆盖正确性 |
