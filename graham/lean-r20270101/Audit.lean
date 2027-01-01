@@ -14,3 +14,4 @@ import GrahamR
 #print axioms Graham.masked_colour_of_vertical
 #print axioms GrahamR.physical_family_side_capacity
 #print axioms GrahamR.physical_record_injective
+#print axioms Graham.capacity_cover_correct_rup

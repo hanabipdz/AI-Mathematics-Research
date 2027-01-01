@@ -25,6 +25,8 @@ $$
 | `GrahamR/PhysicalFamily.lean`、`PhysicalRecords.lean` | 物理前缀族的容量界与记录单射条件 |
 | `GrahamR/CapacityRecords.lean` | 单侧与联合容量对记录的约束 |
 | `GrahamR/BudgetData.lean`、`Budget.lean`、`GridBudget.lean` | 432 行整数预算、双计数与密度界 |
+| `Graham/CapacityData.lean`、`CapacityCoverRUP.lean` | 内部码 1902 的语义对应与具体覆盖正确性 |
+| `Graham/ProfileCoverRUP.lean` | 将轮廓覆盖转化为可重放的 RUP 反证 |
 | `Graham/ExampleCertificate.lean` | 一个实际六边约束实例的语义对应和 RUP 反证 |
 | `GrahamR/Tower.lean` | 维数小于三层塔的整数估计 |
 | `GrahamR/BudgetAssembly.lean` | 从分离记录到候选上界的条件定理 |
@@ -32,7 +34,7 @@ $$
 ## 还需证明
 
 - 从实际稳定块和各前缀的选择，构造覆盖所有事件的记录及其单射。现已证明记录碰撞若产生满足内部规范化和掩码切片一致性的物理前缀族，则与容量界矛盾。尚未为预算中所有事件构造这些物理数据。
-- 将全部容量证书、掩码运输与本轮预算中的各事件逐一对应；目前仅有一个完整的实际 RUP 实例在 Lean 中重放。
+- 将全部容量证书与本轮预算中的各事件逐一对应。码 1902 的覆盖已通过 RUP 检查，其四类反证尚未组成完整容量定理。
 - 证明每个未覆盖的前缀都满足六步码图假设，并将标记次数与预算事件对应。
 
 上述缺口是数学归约的一部分。已经检查的有限码图和整数预算本身不足以推出无条件的候选界。
@@ -55,9 +57,12 @@ lake env lean Audit.lean
 ```sh
 python3 scripts/generate_cycle.py
 python3 scripts/generate_example.py
+python3 scripts/generate_capacity.py
+python3 scripts/generate_cover_rup.py
+python3 scripts/embed_cover_trace.py
 ```
 
-码图输入在 `data/cycle-input.json`，实例的 RUP 轨迹在 `data/example.rup`。生成脚本只用 Python 标准库。生成结果由 Lean 重新检查。预算数据直接由 Lean 的整数判定核验。
+码图输入在 `data/cycle-input.json`，实例的 RUP 轨迹在 `data/example.rup`。生成脚本只用 Python 标准库。生成结果由 Lean 重新检查。预算数据直接由 Lean 的整数判定核验。具体覆盖的 RUP 轨迹保存在 `data/capacity-cover.rup`，由 Lean 重放。
 
 ## 来源
 
