@@ -2,9 +2,9 @@
 
 本项目记录 2027-01-01 研究进展。候选界为
 
-[
+$$
 N^* < 2^{2^{2^{16009}}}.
-]
+$$
 
 **全局证明尚未闭合。** 现有 Lean 文件证明几何、有限检查、计数和条件归约。候选界仍依赖从实际染色构造完整分离记录的步骤。不能把条件定理当成无条件的上界证明。
 
@@ -18,6 +18,11 @@ N^* < 2^{2^{2^{16009}}}.
 | `GrahamR/WalkNormalization.lean`、`WalkFaces.lean`、`FaceBits.lean`、`WalkRule.lean` | 六步颜色型、共面关系与码位转移 |
 | `GrahamR/CycleCoverage.lean` | 1024 个规范内部码的覆盖检查 |
 | `GrahamR/Weights.lean`、`Averaging.lean`、`WalkCover.lean` | 六步图证书及加权计数 |
+| `GrahamR/FiveCube.lean`、`PhysicalExtraction.lean` | 五维子立方体的物理嵌入与内部颜色规范化 |
+| `Graham/KeyResolution.lean`、`KeyColour.lean`、`EdgeExtraction.lean` | 从边键恢复前缀和方向，由稳定颜色提取局部证书 |
+| `Graham/MaskTransport.lean`、`MaskedExtraction.lean`、`VerticalProfile.lean` | 掩码合并、切片颜色一致性与局部证书迁移 |
+| `GrahamR/PhysicalMasked.lean`、`PhysicalCompatibility.lean` | 从物理角点与切片一致性构造两层相容证书 |
+| `GrahamR/PhysicalFamily.lean`、`PhysicalRecords.lean` | 物理前缀族的容量界与记录单射条件 |
 | `GrahamR/CapacityRecords.lean` | 单侧与联合容量对记录的约束 |
 | `GrahamR/BudgetData.lean`、`Budget.lean`、`GridBudget.lean` | 432 行整数预算、双计数与密度界 |
 | `Graham/ExampleCertificate.lean` | 一个实际六边约束实例的语义对应和 RUP 反证 |
@@ -26,7 +31,7 @@ N^* < 2^{2^{2^{16009}}}.
 
 ## 还需证明
 
-- 从实际稳定块和各前缀的选择，构造覆盖所有事件的记录及其单射。
+- 从实际稳定块和各前缀的选择，构造覆盖所有事件的记录及其单射。现已证明记录碰撞若产生满足内部规范化和掩码切片一致性的物理前缀族，则与容量界矛盾。尚未为预算中所有事件构造这些物理数据。
 - 将全部容量证书、掩码运输与本轮预算中的各事件逐一对应；目前仅有一个完整的实际 RUP 实例在 Lean 中重放。
 - 证明每个未覆盖的前缀都满足六步码图假设，并将标记次数与预算事件对应。
 

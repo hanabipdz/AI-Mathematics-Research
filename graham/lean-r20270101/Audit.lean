@@ -10,3 +10,7 @@ import GrahamR
 #print axioms GrahamR.budget_strict
 #print axioms Graham.example_noDouble
 #print axioms GrahamR.bound_of_recordReduction
+#print axioms GrahamR.fivePoint_local_masked
+#print axioms Graham.masked_colour_of_vertical
+#print axioms GrahamR.physical_family_side_capacity
+#print axioms GrahamR.physical_record_injective
