@@ -72,3 +72,11 @@ python3 scripts/generate_trim_lean.py
 ## 来源
 
 几何与局部语义的部分基础代码改编自本仓库 GrahamLean 检查点，提交 `e3bcff9a9cb99f832aac3139898fc66566219e6d`。六步码图及预算来自 2027-01-01 的完整前缀研究。这里保留条件结论，未声称该候选界最优。
+
+## 本轮进展
+
+新增物理轴、物理步嵌入和重复前缀的证明。每个前缀可以选取按端点排序的异色物理边，并取得六个归一化内部码。异常集合通过「步号、三条物理边、内部码」的单元素纤维计数，大小至多 1327104。非异常前缀在每一步都有另一个同标签前缀，由此得到可行轮廓和六个循环节点。相邻节点的共同面关系也已通过 Lean 检查。
+
+新增 `PhysicalAxes`、`PhysicalWalk`、`WalkEmbedding`、`PrefixRepeats`、`PhysicalRepeats`。另有 `WalkSharedFace`、`SingleEvent`、`JointEvent`、`EventAssembly` 和 `WalkEventCoverage`，分别处理共享面、物理记录分离及条件预算归约。详见 `Audit.lean` 的公理审计。
+
+**仍未完成全局定理。** 当前六步节点针对每个前缀的一组选边构造。尚需将所有异色选边的平均计数、阻塞事件及标记事件的物理实现与 432 行预算的事件索引接合，并核验全部更新后的局部容量。现有 `bound_of_walk_event_reduction` 仍以几何归约为假设。候选界保持条件性。

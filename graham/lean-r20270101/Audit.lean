@@ -18,3 +18,10 @@ import GrahamR
 #print axioms Graham.capacity_final_bound
 #print axioms Graham.capacity_cover_correct_rup
 #print axioms GrahamR.physical_capacity_1902
+#print axioms GrahamR.labelPoint_axis_rect
+#print axioms GrahamR.physical_walk_tables
+#print axioms GrahamR.physicalWalkEmbedding_stable
+#print axioms GrahamR.exceptionalPrefix_bound
+#print axioms GrahamR.physical_good_of_repeat
+#print axioms GrahamR.physical_cycle_of_nonexceptional
+#print axioms GrahamR.bound_of_walk_event_reduction
