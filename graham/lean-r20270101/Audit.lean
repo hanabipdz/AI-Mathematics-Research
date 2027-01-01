@@ -46,3 +46,4 @@ import GrahamR
 #print axioms GrahamR.Refined7997.cost_check
 #print axioms GrahamR.Refined7997.row_sum
 #print axioms GrahamR.bound7997_of_geometry
+#print axioms GrahamR.departingEvent_of_slot

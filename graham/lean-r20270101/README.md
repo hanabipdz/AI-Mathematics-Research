@@ -98,3 +98,7 @@ python3 scripts/generate_trim_lean.py
 `Budget7997` 检查新预算的 432 行和严格不等式。`RefinedSlots` 检查新旧行的类型、字母表大小与重数一致，并给每个槽位赋予新行。`PhysicalSlotReduction7997` 将物理槽位归约到新预算。`Global7997.bound7997_of_slots` 仍以物理槽位实现和费用求和等式为假设。
 
 费用求和现已由 `RefinedCost` 核验，并与 `Refined7997.row` 接合。运行 `python3 scripts/verify_refined_budget.py` 可独立检查整数预算。`bound7997_of_geometry` 的唯一显式假设是 `SlotGeometry7997`，即对齐的物理立方中存在所需的逐槽实现。该假设尚未从全部局部容量证书构造出来，因此 16003 仍是条件候选。
+
+`DepartingSingle` 还给出离开侧单槽的交换坐标构造，与 `PhysicalSingle` 的进入侧及 `SlotJoint` 的相邻双槽构造对应。最终定理仍要求提供所有槽位的实际容量与覆盖证书及其布局接合。
+
+更多未完成事项见 `FORMALIZATION_STATUS.md`。可运行 `python3 scripts/search_refined_budget.py 7997 7996` 重做有限范围的整数搜索。

@@ -22,3 +22,4 @@ import GrahamR.PhysicalSlotReduction
 import GrahamR.Global7997
 import GrahamR.SlotSumsGeneric
 import GrahamR.FinalConditional
+import GrahamR.DepartingSingle
