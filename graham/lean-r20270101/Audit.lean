@@ -25,3 +25,14 @@ import GrahamR
 #print axioms GrahamR.physical_good_of_repeat
 #print axioms GrahamR.physical_cycle_of_nonexceptional
 #print axioms GrahamR.bound_of_walk_event_reduction
+#print axioms GrahamR.physical_atlas_cycle
+#print axioms GrahamR.physicalSlotBad_bound
+#print axioms GrahamR.physicalSlotCover
+#print axioms GrahamR.physical_slot_internal
+#print axioms GrahamR.singleEvent_of_slot
+#print axioms GrahamR.nodeBase_swap_table
+#print axioms GrahamR.physical_joint_shared
+#print axioms GrahamR.jointEvent_of_slot
+#print axioms GrahamR.Refined.rows_ok
+#print axioms GrahamR.Refined.strict
+#print axioms GrahamR.physical_slots_impossible

@@ -80,3 +80,13 @@ python3 scripts/generate_trim_lean.py
 新增 `PhysicalAxes`、`PhysicalWalk`、`WalkEmbedding`、`PrefixRepeats`、`PhysicalRepeats`。另有 `WalkSharedFace`、`SingleEvent`、`JointEvent`、`EventAssembly` 和 `WalkEventCoverage`，分别处理共享面、物理记录分离及条件预算归约。详见 `Audit.lean` 的公理审计。
 
 **仍未完成全局定理。** 当前六步节点针对每个前缀的一组选边构造。尚需将所有异色选边的平均计数、阻塞事件及标记事件的物理实现与 432 行预算的事件索引接合，并核验全部更新后的局部容量。现有 `bound_of_walk_event_reduction` 仍以几何归约为假设。候选界保持条件性。
+
+## 物理槽位与进一步的条件预算
+
+本轮将每个前缀的一组选边扩展为全部物理三边组。对每个非异常前缀，同时得到全部六步的循环节点及公共面关系。异常集合仍至多 1327104。槽位计数使用 2592 个单槽、6480 个相邻双槽、1296 个标记槽。新增的物理构造分别给出单槽和双槽的记录分离所需嵌入，双槽使用交换坐标后的公共面。
+
+整数预算的局部搜索将候选参数从 8000 改为 7999，得到条件候选 `N* < T_3(16007)`。此预算的 432 行整数不等式和严格总预算已由 `Budget7999` 检查。槽位到原预算行的索引见 `EventRowsData`。新参数的行索引与物理槽位还需接入最终总定理。
+
+**尚未完成无条件上界证明。** 仍须验证所有更新后的单槽和双槽局部容量及覆盖证书，并把各槽的证书、前缀布局与总计数定理合并。现有构造以这些证书为输入，不能据此声称候选界已经成立。
+
+`PhysicalSlotReduction` 将物理前缀布局、异常数界与全局计数接合。定理 `physical_slots_impossible` 以逐槽物理实现及费用求和等式为输入。单槽和双槽构造位于 `PhysicalSingle` 与 `SlotJoint`。目前该定理仍有上述输入，尚未推出无条件的 `Forces`。
