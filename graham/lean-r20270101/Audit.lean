@@ -36,3 +36,13 @@ import GrahamR
 #print axioms GrahamR.Refined.rows_ok
 #print axioms GrahamR.Refined.strict
 #print axioms GrahamR.physical_slots_impossible
+#print axioms GrahamR.Refined7997.rows_ok
+#print axioms GrahamR.Refined7997.strict
+#print axioms GrahamR.Refined7997.row_keys
+#print axioms GrahamR.physical_slots_impossible_7997
+#print axioms GrahamR.forces_of_selected
+#print axioms GrahamR.bound7997_of_slots
+#print axioms GrahamR.slotFn_sum
+#print axioms GrahamR.Refined7997.cost_check
+#print axioms GrahamR.Refined7997.row_sum
+#print axioms GrahamR.bound7997_of_geometry

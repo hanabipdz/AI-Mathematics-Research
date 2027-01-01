@@ -90,3 +90,11 @@ python3 scripts/generate_trim_lean.py
 **尚未完成无条件上界证明。** 仍须验证所有更新后的单槽和双槽局部容量及覆盖证书，并把各槽的证书、前缀布局与总计数定理合并。现有构造以这些证书为输入，不能据此声称候选界已经成立。
 
 `PhysicalSlotReduction` 将物理前缀布局、异常数界与全局计数接合。定理 `physical_slots_impossible` 以逐槽物理实现及费用求和等式为输入。单槽和双槽构造位于 `PhysicalSingle` 与 `SlotJoint`。目前该定理仍有上述输入，尚未推出无条件的 `Forces`。
+
+## 新的条件候选 16003
+
+对每行参数重新搜索后，`p=7997` 的整数预算通过检查，得到条件候选 `N* < T_3(16003)`。相比之下，所试的 `p=7996` 预算未通过。此搜索的范围和容量模型限制了结论，尚不能据此断言最优。
+
+`Budget7997` 检查新预算的 432 行和严格不等式。`RefinedSlots` 检查新旧行的类型、字母表大小与重数一致，并给每个槽位赋予新行。`PhysicalSlotReduction7997` 将物理槽位归约到新预算。`Global7997.bound7997_of_slots` 仍以物理槽位实现和费用求和等式为假设。
+
+费用求和现已由 `RefinedCost` 核验，并与 `Refined7997.row` 接合。运行 `python3 scripts/verify_refined_budget.py` 可独立检查整数预算。`bound7997_of_geometry` 的唯一显式假设是 `SlotGeometry7997`，即对齐的物理立方中存在所需的逐槽实现。该假设尚未从全部局部容量证书构造出来，因此 16003 仍是条件候选。
