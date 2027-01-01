@@ -1,0 +1,59 @@
+# 葛立恒几何 Ramsey 问题的 Lean 形式化
+
+本项目记录 2027-01-01 研究进展。候选界为
+
+[
+N^* < 2^{2^{2^{16009}}}.
+]
+
+**全局证明尚未闭合。** 现有 Lean 文件证明几何、有限检查、计数和条件归约。候选界仍依赖从实际染色构造完整分离记录的步骤。不能把条件定理当成无条件的上界证明。
+
+## 已形式化的内容
+
+| 文件 | 内容 |
+| --- | --- |
+| `GrahamR/Geometry.lean` | 二进制顶点的共面与矩形刻画 |
+| `GrahamR/DimensionSelection.lean` | 同时选出对全部物理边选择稳定的三个矩形块 |
+| `GrahamR/Normalize.lean` | 单个前缀的内部码规范化 |
+| `GrahamR/WalkNormalization.lean`、`WalkFaces.lean`、`FaceBits.lean`、`WalkRule.lean` | 六步颜色型、共面关系与码位转移 |
+| `GrahamR/CycleCoverage.lean` | 1024 个规范内部码的覆盖检查 |
+| `GrahamR/Weights.lean`、`Averaging.lean`、`WalkCover.lean` | 六步图证书及加权计数 |
+| `GrahamR/CapacityRecords.lean` | 单侧与联合容量对记录的约束 |
+| `GrahamR/BudgetData.lean`、`Budget.lean`、`GridBudget.lean` | 432 行整数预算、双计数与密度界 |
+| `Graham/ExampleCertificate.lean` | 一个实际六边约束实例的语义对应和 RUP 反证 |
+| `GrahamR/Tower.lean` | 维数小于三层塔的整数估计 |
+| `GrahamR/BudgetAssembly.lean` | 从分离记录到候选上界的条件定理 |
+
+## 还需证明
+
+- 从实际稳定块和各前缀的选择，构造覆盖所有事件的记录及其单射。
+- 将全部容量证书、掩码运输与本轮预算中的各事件逐一对应；目前仅有一个完整的实际 RUP 实例在 Lean 中重放。
+- 证明每个未覆盖的前缀都满足六步码图假设，并将标记次数与预算事件对应。
+
+上述缺口是数学归约的一部分。已经检查的有限码图和整数预算本身不足以推出无条件的候选界。
+
+## 编译与审计
+
+需要 Lean 4.19.0、Lake 和对应的 mathlib。
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+`Audit.lean` 打印关键定理的公理依赖。有限检查使用 `native_decide`，因此依赖 Lean 的原生计算信任机制。具体依赖以审计输出为准。大表的编译需要一定内存和时间。
+
+重建生成文件可运行
+
+```sh
+python3 scripts/generate_cycle.py
+python3 scripts/generate_example.py
+```
+
+码图输入在 `data/cycle-input.json`，实例的 RUP 轨迹在 `data/example.rup`。生成脚本只用 Python 标准库。生成结果由 Lean 重新检查。预算数据直接由 Lean 的整数判定核验。
+
+## 来源
+
+几何与局部语义的部分基础代码改编自本仓库 GrahamLean 检查点，提交 `e3bcff9a9cb99f832aac3139898fc66566219e6d`。六步码图及预算来自 2027-01-01 的完整前缀研究。这里保留条件结论，未声称该候选界最优。
