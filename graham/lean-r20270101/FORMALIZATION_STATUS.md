@@ -20,3 +20,5 @@
 运行 `python3 scripts/verify_refined_budget.py` 检查整数预算。运行 `python3 scripts/search_refined_budget.py 7997 7996` 重做有限范围搜索。搜索限制为每行 `b ≤ min(p, p//t+30)`、`k ≤ 10000`，因此失败结果不能排除其他方法或更大搜索范围。
 
 Lean 使用项目固定的工具链和 mathlib 版本。运行 `lake build` 后执行 `lake env lean Audit.lean` 查看公理依赖。部分有限判定使用 `native_decide`。
+
+`data/slot_capacity_inventory7997.json` 列出 34 个单槽码需求、3440 个双槽码需求和 20 个标记码需求，共涉及 220 个不同循环码。每条的 `row` 是 `budget7997.json` 中的零起始行号。具体物理槽还需乘以相应的槽位数。运行 `python3 scripts/verify_capacity_inventory.py` 可核对需求列表和 Lean 中的索引表。该清单记录待核验的需求，不代表对应的容量已获证明。
