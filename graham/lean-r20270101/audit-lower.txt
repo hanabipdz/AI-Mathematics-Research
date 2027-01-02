@@ -1,0 +1,6 @@
+GrahamR.Youn2026.not_forces : ¬GrahamR.Forces 13
+'GrahamR.Youn2026.not_forces' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+GrahamR.nstar_ge_fourteen : 14 ≤ GrahamR.Nstar
+'GrahamR.nstar_ge_fourteen' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+GrahamR.combined_bounds : 14 ≤ GrahamR.Nstar ∧ GrahamR.Nstar < GrahamR.tower 3 36249
+'GrahamR.combined_bounds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
